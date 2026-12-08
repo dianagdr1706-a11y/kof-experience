@@ -364,3 +364,4 @@ html,body{overflow-x:clip}
 .c3-cell-n{opacity:.85}
 .c3-pod:not(.sel){opacity:.8}
 .site-footer small{opacity:1;color:#fff}
+@media (prefers-reduced-motion:reduce){.cover-sub-msg{animation:none}}

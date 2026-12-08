@@ -22,7 +22,6 @@ const SPRAY = Array.from({ length: 22 }, (_, k) => ({ a: -150 + (k / 21) * 120 +
 function CoverMessages() {
   const [k, setK] = useState(0)
   useEffect(() => {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
     const t = setInterval(() => setK((v) => (v + 1) % MESSAGES.length), 2600)
     return () => clearInterval(t)
   }, [])
