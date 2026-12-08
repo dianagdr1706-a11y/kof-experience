@@ -59,7 +59,7 @@ export default function Presentation({ active, onExit }) {
     if (!overview) return
     const prev = document.activeElement
     overviewRef.current?.querySelector('button')?.focus()
-    return () => prev?.focus?.()
+    return () => prev?.focus?.({ preventScroll: true })
   }, [overview])
 
   useEffect(() => {
