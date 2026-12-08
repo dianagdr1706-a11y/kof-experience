@@ -45,7 +45,7 @@ export default function IndexDrawer({ open, onClose }) {
             </li>
           ))}
         </ol>
-        <a className="btn" href="./docs/Proyecto_Final_KOF.docx" download>
+        <a className="btn" href="./docs/Proyecto_Final_Administracion_Estrategica_KOF.docx" download>
           Descargar el documento (Word)
         </a>
       </aside>

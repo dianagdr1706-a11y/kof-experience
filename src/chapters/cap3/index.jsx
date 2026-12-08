@@ -1,7 +1,8 @@
 import Chapter from '../../core/Chapter.jsx'
 import { Section, Sub, Reveal, Figure, DocTable, Callout, ReadMore, Tabs, StatGrid, BubbleList } from '../../core/ui.jsx'
 import { scrollToId } from '../../core/scroll.js'
-import { MatrixLab, Aprovechamiento, FodaQuadrants, HeadToHead, PestelBottles, Turbulencia, Conveyor, SpanOfControl, RiskLab, CapIcon } from './widgets.jsx'
+import PESTEL_DATA from './pestel_data.json'
+import { MatrixLab, Aprovechamiento, FodaQuadrants, HeadToHead, PestelBottles, PestelSummary, PestelMatrix, PestelChart, Turbulencia, Conveyor, SpanOfControl, RiskLab, CapIcon } from './widgets.jsx'
 import {
   FODA_ITEMS,
   FODA_INTRO,
@@ -41,6 +42,7 @@ export const meta = {
     { id: 'c3-efe-efi', title: '3.2 Matrices EFE y EFI' },
     { id: 'c3-mpc', title: '3.3 Perfil competitivo (MPC)' },
     { id: 'c3-pestel', title: '3.4 Análisis PESTEL' },
+    { id: 'c3-pestel-matriz', title: '3.4.7 Matriz PESTEL (24 factores)' },
     { id: 'c3-turbulencia', title: '3.5 Nivel de turbulencia' },
     { id: 'c3-cadena', title: '3.6 Cadena de valor' },
     { id: 'c3-capacidades', title: '3.7 Capacidades y competencias' },
@@ -59,6 +61,11 @@ const QUADS = FODA_META.map((q, i) => ({ ...q, items: FODA_ITEMS[i] }))
 
 const f2 = (n) => n.toFixed(2)
 const matrixRows = (m) => m.groups.flatMap((g) => [[<b key="g">{g.name.toUpperCase()}</b>, '', '', '', ''], ...g.factors.map((f) => [f.k, f.f, f2(f.w), f.r, f2(f.s)]), ['', `Subtotal de ${g.name}`, f2(g.w), '—', f2(g.s)]])
+
+const PESTEL_DIMS = PESTEL.map((p) => {
+  const d = PESTEL_DATA.dimensiones.find((x) => x.dimension === p.name)
+  return { ...p, opp: d.oportunidades, ame: d.amenazas, total: d.total, factores: PESTEL_DATA.factores.filter((f) => f.dimension === p.name) }
+})
 
 const PESTEL_EXTRAS = [
   [],
@@ -279,22 +286,31 @@ export default function Cap3() {
         <Paras list={MPC_TEXT.interp} />
       </Section>
 
-      <Section id="c3-pestel" num="3.4" title="Análisis PESTEL" kicker="Prueba 4 · seis etiquetas del entorno">
+      <Section id="c3-pestel" num="3.4" title="Análisis PESTEL" kicker="Seis dimensiones · 24 factores del entorno">
         <Paras list={PESTEL_TEXT.intro} />
         <p>
-          <b>Toma una botella del anaquel</b>: cada etiqueta es una dimensión del entorno. El color del líquido indica su clasificación (oscuro = amenaza alta, caramelo = mixto, verde = oportunidad alta).
+          <b>Selecciona una botella</b>: cada etiqueta es una dimensión del entorno. El nivel del líquido refleja su puntaje total y el color indica qué predomina (oscuro = solo amenazas, caramelo = predominan amenazas, verde = predominan oportunidades).
         </p>
-        <PestelBottles items={PESTEL} extras={PESTEL_EXTRAS} />
-        <Sub>3.4.7 Matriz de análisis PESTEL</Sub>
-        <DocTable
-          caption="Tabla 3.5. Análisis PESTEL de Coca-Cola FEMSA"
-          source={PESTEL_TEXT.fuente}
-          columns={['Factor', 'Situación identificada', 'Impacto en KOF', 'Clasificación']}
-          rows={PESTEL.map((p) => [<b key="n">{p.name}</b>, p.sit, p.imp, p.cls])}
-        />
-        <p className="doc-source">{PESTEL_TEXT.nota}</p>
+        <PestelBottles items={PESTEL_DIMS} extras={PESTEL_EXTRAS} />
+        <Sub id="c3-pestel-matriz">{PESTEL_DATA.seccion} Matriz de análisis PESTEL</Sub>
+        <PestelSummary factores={PESTEL_DATA.factores} />
+        <PestelMatrix caption={PESTEL_DATA.tabla} dims={PESTEL_DIMS} />
+        <p className="doc-source">{PESTEL_DATA.fuente}</p>
+        <p className="doc-source">{PESTEL_DATA.nota}</p>
+        <ReadMore label="Ver la Tabla 3.5 completa">
+          <DocTable
+            caption={PESTEL_DATA.tabla}
+            source={PESTEL_DATA.fuente}
+            columns={['Dimensión', 'Código', 'Factor', 'Tiempo', 'Impacto', 'Total', 'Clasificación']}
+            numeric={[5]}
+            highlight={(r, i) => PESTEL_DATA.factores[i].total === 9}
+            rows={PESTEL_DATA.factores.map((f) => [f.dimension, f.codigo, f.factor, `${f.tiempo} (${f.tiempo_valor})`, `${f.impacto} (${f.impacto_valor})`, <b key="t">{f.total}</b>, f.clasificacion])}
+          />
+        </ReadMore>
         <Sub>Interpretación del análisis PESTEL</Sub>
-        <Paras list={PESTEL_TEXT.interp} />
+        <Paras list={PESTEL_DATA.interpretacion.slice(0, 2)} />
+        <PestelChart dims={PESTEL_DIMS} figura={PESTEL_DATA.figura} />
+        <Paras list={PESTEL_DATA.interpretacion.slice(2)} />
       </Section>
 
       <Section id="c3-turbulencia" num="3.5" title="Análisis del nivel de turbulencia del entorno" kicker="Prueba 5 · el termómetro">
