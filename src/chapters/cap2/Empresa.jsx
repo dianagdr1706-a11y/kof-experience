@@ -266,12 +266,12 @@ export function PesoPaises() {
                   {r.n}
                 </span>
                 <div className="c2-peso-bars">
-                  <span className="vol" style={{ width: inView ? `${(r.vol / max) * 100}%` : 0 }}>
-                    <b>{r.vol.toFixed(1)}%</b>
-                  </span>
-                  <span className="ing" style={{ width: inView ? `${(r.ing / max) * 100}%` : 0 }}>
-                    <b>{r.ing.toFixed(1)}%</b>
-                  </span>
+                  {['vol', 'ing'].map((m) => (
+                    <div key={m} className={`c2-peso-bar ${m}`}>
+                      <span style={{ width: inView ? `calc((100% - 44px) * ${r[m] / max})` : 0 }} />
+                      <b>{r[m].toFixed(1)}%</b>
+                    </div>
+                  ))}
                 </div>
                 <span className={`c2-peso-diff ${r.ing > r.vol ? 'up' : r.ing < r.vol ? 'down' : ''}`} title="Ingresos menos volumen (puntos)">
                   {r.ing > r.vol ? '▲' : r.ing < r.vol ? '▼' : '='}

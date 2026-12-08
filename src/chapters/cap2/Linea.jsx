@@ -23,6 +23,33 @@ export function LineaEmbotellado() {
     center(n)
     playBlip(0.8 + n * 0.03)
   }
+  const fits = (k) => !kind || HITOS[k].kind === kind
+  const nextFrom = (from, dir) => {
+    for (let k = from + dir; k >= 0 && k < HITOS.length; k += dir) if (fits(k)) return k
+    return -1
+  }
+  const step = (dir, n = 1) => {
+    let k = i
+    for (let m = 0; m < n; m++) {
+      const next = nextFrom(k, dir)
+      if (next < 0) break
+      k = next
+    }
+    if (k !== i) go(k)
+  }
+  const nearest = (v) => {
+    if (fits(v)) return v
+    const a = nextFrom(v, -1)
+    const b = nextFrom(v, 1)
+    if (a < 0) return b
+    if (b < 0) return a
+    return v - a <= b - v ? a : b
+  }
+  const pickKind = (k) => {
+    const next = kind === k ? null : k
+    setKind(next)
+    if (next && HITOS[i].kind !== next) go(HITOS.findIndex((x) => x.kind === next))
+  }
 
   const onScroll = () => {
     cancelAnimationFrame(raf.current)
@@ -72,7 +99,7 @@ export function LineaEmbotellado() {
     <div className="c2-linea wide">
       <div className="c2-linea-legend" role="group" aria-label="Filtrar por tipo de hito">
         {Object.entries(KINDS).map(([k, v]) => (
-          <button key={k} className={kind === k ? 'on' : ''} style={{ '--k': v.color }} onClick={() => setKind(kind === k ? null : k)} aria-pressed={kind === k}>
+          <button key={k} className={kind === k ? 'on' : ''} style={{ '--k': v.color }} onClick={() => pickKind(k)} aria-pressed={kind === k}>
             <i /> {v.label}
           </button>
         ))}
@@ -95,7 +122,8 @@ export function LineaEmbotellado() {
           onKeyDown={(e) => {
             if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
             e.preventDefault()
-            go(e.key === 'ArrowRight' ? i + 1 : i - 1)
+            e.stopPropagation()
+            step(e.key === 'ArrowRight' ? 1 : -1)
           }}
         >
           {HITOS.map((x, k) => (
@@ -110,11 +138,24 @@ export function LineaEmbotellado() {
         <div className="c2-belt" aria-hidden="true" />
       </div>
       <div className="c2-linea-ctrl">
-        <button className="c2-round" onClick={() => go(i - 1)} disabled={i === 0} aria-label="Hito anterior">
+        <button className="c2-round" onClick={() => step(-1)} disabled={nextFrom(i, -1) < 0} aria-label="Hito anterior">
           ‹
         </button>
-        <input type="range" min={0} max={HITOS.length - 1} value={i} onChange={(e) => go(+e.target.value)} aria-label="Año" />
-        <button className="c2-round" onClick={() => go(i + 1)} disabled={i === HITOS.length - 1} aria-label="Hito siguiente">
+        <input type="range" min={0} max={HITOS.length - 1} value={i} onChange={(e) => go(nearest(+e.target.value))} onKeyDown={(e) => {
+            if (e.key === ' ') {
+              e.preventDefault()
+              e.stopPropagation()
+              return
+            }
+            const dir = { ArrowRight: 1, ArrowUp: 1, PageUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: -1 }[e.key]
+            if (!dir) return
+            e.preventDefault()
+            e.stopPropagation()
+            step(dir, e.key.startsWith('Page') ? 3 : 1)
+          }}
+          aria-label="Año"
+        />
+        <button className="c2-round" onClick={() => step(1)} disabled={nextFrom(i, 1) < 0} aria-label="Hito siguiente">
           ›
         </button>
       </div>
