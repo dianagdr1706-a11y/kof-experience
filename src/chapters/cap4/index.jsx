@@ -652,7 +652,7 @@ function Podio() {
       <div className="c4-crate" role="list" aria-label="Lugares 4 a 8">
         {JERARQUIA.slice(3).map((j, i) => (
           <Reveal key={j.id} delay={i * 0.07} role="listitem">
-            <button className={`c4-slot ${sel === i + 3 ? 'on' : ''}`} onClick={() => (setSel(i + 3), playBlip(1.3))}>
+            <button className={`c4-slot ${sel === i + 3 ? 'on' : ''}`} aria-label={`${i + 4}. ${j.id}: ${byId[j.id].short}`} onClick={() => (setSel(i + 3), playBlip(1.3))}>
               <MiniBottle id={j.id} rank={i + 4} />
               <small>{byId[j.id].short}</small>
             </button>
