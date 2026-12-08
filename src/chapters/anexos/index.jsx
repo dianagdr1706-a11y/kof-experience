@@ -34,7 +34,6 @@ const SOURCE_GROUPS = [
   'Libros y marcos teóricos',
   'Reportes financieros KOF',
   'Sitio oficial KOF',
-  'Competidores, FEMSA y TCCC',
   'Instituciones y prensa',
 ]
 
@@ -255,11 +254,6 @@ function FuentesInteractivas() {
                       <button className="anx-mini-btn" onClick={() => copyRef(item)}>
                         {copyState.id === item.id ? (copyState.ok ? '✓ Copiada' : 'No se pudo copiar') : 'Copiar APA'}
                       </button>
-                      {item.url && (
-                        <a className="anx-mini-btn" href={item.url} target="_blank" rel="noopener noreferrer">
-                          Abrir fuente ↗
-                        </a>
-                      )}
                     </div>
                   </div>
                 </li>
@@ -307,7 +301,7 @@ function BrindisFinal() {
 
       <div className="anx-pour-stage" aria-hidden="true">
         <div className="anx-pour-bottle">
-          <Bottle level={poured ? 0.35 : 0.92} showCap={true} capOff={poured} bubbles={true} label="KOF" />
+          <Bottle level={poured ? 0.08 : 0.92} showCap={true} capOff={poured} bubbles={true} label="KOF" />
         </div>
         <div className="anx-stream" />
         <div className="anx-glass">

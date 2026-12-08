@@ -234,40 +234,52 @@
 .anx-pour-stage {
   position: relative;
   z-index: 2;
-  height: 240px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 12px;
+  width: 260px;
+  height: 280px;
+  margin: 0 auto;
 }
 .anx-pour-bottle {
-  width: 78px;
-  height: 215px;
-  transform-origin: 60% 75%;
-  transition: transform 0.7s var(--ease);
+  position: absolute;
+  left: 40px;
+  bottom: 0;
+  width: 64px;
+  height: 176px;
+  z-index: 2;
+  transform-origin: 50% 50%;
+  transition: transform 0.75s var(--ease);
+}
+.anx-pour-bottle svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 .anx-celebrate.poured .anx-pour-bottle {
-  transform: rotate(44deg) translate(6px, -22px);
+  transform: translate(42px, -118px) rotate(120deg);
 }
 .anx-stream {
   position: absolute;
-  left: calc(50% + 36px);
-  top: 76px;
-  width: 7px;
+  left: 165px;
+  top: 116px;
+  width: 6px;
   height: 0;
-  border-radius: 4px;
+  z-index: 1;
+  border-radius: 3px;
   background: linear-gradient(180deg, var(--caramel), var(--cola));
   opacity: 0;
-  transition: height 0.55s var(--ease) 0.25s, opacity 0.25s 0.25s;
+  transition: height 0.45s var(--ease), opacity 0.2s;
 }
 .anx-celebrate.poured .anx-stream {
-  height: 98px;
+  height: 60px;
   opacity: 0.95;
+  transition: height 0.45s var(--ease) 0.6s, opacity 0.2s 0.6s;
 }
 .anx-glass {
+  position: absolute;
+  left: 125px;
+  bottom: 0;
   width: 86px;
   height: 132px;
-  position: relative;
+  z-index: 1;
 }
 .anx-glass svg {
   width: 100%;
@@ -275,7 +287,7 @@
   display: block;
 }
 .anx-glass-liq {
-  transition: transform 0.95s var(--ease) 0.35s;
+  transition: transform 1s var(--ease) 0.75s;
 }
 .anx-sparks {
   position: absolute;
