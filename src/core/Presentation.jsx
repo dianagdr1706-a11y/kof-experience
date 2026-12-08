@@ -4,6 +4,7 @@ import { Ribbon } from './Effects.jsx'
 import { CHAPTERS } from '../chapters/index.js'
 
 const fmtTime = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
+const OVERVIEW_SCROLL = { PageDown: 0.8, PageUp: -0.8, ArrowDown: 0.1, ArrowUp: -0.1, Home: -100, End: 100 }
 const chapterOf = (el) => CHAPTERS.find((c) => c.meta.id === el?.closest('[data-stop]')?.id)?.meta
 
 /** Presentation mode: fullscreen slides over the [data-slide] blocks, with animated entrances, chapter transitions and an overview grid. */
@@ -106,6 +107,11 @@ export default function Presentation({ active, onExit }) {
     const key = (e) => {
       if (overview) {
         if (e.key === 'Escape' || e.key.toLowerCase() === 'g') (e.preventDefault(), setOverview(false))
+        else if (OVERVIEW_SCROLL[e.key]) {
+          e.preventDefault()
+          const box = overviewRef.current
+          if (box) box.scrollBy({ top: OVERVIEW_SCROLL[e.key] * box.clientHeight })
+        }
         else if (e.key === 'Tab') {
           const items = [...(overviewRef.current?.querySelectorAll('button') ?? [])]
           const first = items[0]
