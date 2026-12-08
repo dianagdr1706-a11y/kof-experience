@@ -152,7 +152,11 @@ function FuentesInteractivas() {
     return FUENTES_APA.filter((f) => {
       if (group !== 'Todas' && f.group !== group) return false
       if (!q) return true
-      return normalize(f.citation).includes(q) || normalize(f.group).includes(q)
+      return (
+        normalize(f.citation).includes(q) ||
+        normalize(f.group).includes(q) ||
+        (f.keywords ? normalize(f.keywords).includes(q) : false)
+      )
     })
   }, [query, group])
 
