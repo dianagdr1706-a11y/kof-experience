@@ -136,7 +136,15 @@ export function LineaEmbotellado() {
         <button className="c2-round" onClick={() => step(-1)} disabled={nextFrom(i, -1) < 0} aria-label="Hito anterior">
           ‹
         </button>
-        <input type="range" min={0} max={HITOS.length - 1} value={i} onChange={(e) => go(nearest(+e.target.value))} onKeyDown={(e) => e.stopPropagation()} aria-label="Año" />
+        <input type="range" min={0} max={HITOS.length - 1} value={i} onChange={(e) => go(nearest(+e.target.value))} onKeyDown={(e) => {
+            const dir = { ArrowRight: 1, ArrowUp: 1, PageUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: -1 }[e.key]
+            if (!dir) return
+            e.preventDefault()
+            e.stopPropagation()
+            step(dir)
+          }}
+          aria-label="Año"
+        />
         <button className="c2-round" onClick={() => step(1)} disabled={nextFrom(i, 1) < 0} aria-label="Hito siguiente">
           ›
         </button>
