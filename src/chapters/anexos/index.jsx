@@ -71,7 +71,7 @@ function GlosarioInteractivo() {
             className="anx-input"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => e.stopPropagation()}
+            onKeyDown={(e) => { if (e.key !== 'Escape') e.stopPropagation() }}
             placeholder="Buscar término o definición (ej. Juntos+, rPET, EBITDA, IEPS, PEYEA)…"
             aria-label="Buscar en el glosario"
           />
@@ -207,7 +207,7 @@ function FuentesInteractivas() {
             className="anx-input"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => e.stopPropagation()}
+            onKeyDown={(e) => { if (e.key !== 'Escape') e.stopPropagation() }}
             placeholder="Buscar autor, año o título (ej. David, Porter, 20-F, 3T26, FEMSA)…"
             aria-label="Buscar en fuentes de consulta"
           />
