@@ -32,9 +32,11 @@ export default function MapaKOF() {
   }
   const p = PAISES[sel]
   const isCA = CA.includes(sel)
+  const grouped = (id) => (metric === 'plantas' ? CA.includes(id) : Boolean(PAISES[id].volLabel))
+  const fillClass = (id) => (PAISES[id].noCons ? 'nc' : grouped(id) ? 'grp' : '')
   const k = (id) => {
     const v = PAISES[id][metric]
-    return v == null ? null : Math.max(0.12, v / METRICS[metric].max)
+    return v == null || fillClass(id) ? null : Math.max(0.12, v / METRICS[metric].max)
   }
   const route = ORDER.map((id) => SHAPE[id].c.join(',')).join(' ')
   return (
@@ -53,6 +55,10 @@ export default function MapaKOF() {
               <rect width="8" height="8" className="c2-hatch-bg" />
               <line x1="0" y1="0" x2="0" y2="8" className="c2-hatch-line" strokeWidth="4" />
             </pattern>
+            <pattern id="c2-dots" width="7" height="7" patternUnits="userSpaceOnUse">
+              <rect width="7" height="7" className="c2-hatch-bg" />
+              <circle cx="3.5" cy="3.5" r="1.8" className="c2-dots-dot" />
+            </pattern>
           </defs>
           {MAP_SHAPES.filter((s) => !s.kof).map((s) => (
             <path key={s.id + s.name} d={s.d} className="c2-map-land" />
@@ -64,7 +70,7 @@ export default function MapaKOF() {
               <path
                 key={s.id}
                 d={s.d}
-                className={`c2-map-kof ${sel === s.id ? 'sel' : ''} ${hover === s.id ? 'hov' : ''} ${kk == null ? 'nc' : ''}`}
+                className={`c2-map-kof ${sel === s.id ? 'sel' : ''} ${hover === s.id ? 'hov' : ''} ${fillClass(s.id)}`}
                 style={kk == null ? undefined : { '--k': `${Math.round(kk * 100)}%` }}
                 role="button"
                 tabIndex={0}
@@ -100,7 +106,10 @@ export default function MapaKOF() {
             <i className="cap" /> plantas
           </span>
           <span>
-            <i className="grad" /> más claro = menor {METRICS[metric].label.toLowerCase()}
+            <i className="grad" /> más intenso = mayor {METRICS[metric].label.toLowerCase()}
+          </span>
+          <span>
+            <i className="grp" /> dato reportado en grupo
           </span>
           <span>
             <i className="nc" /> no consolidada
