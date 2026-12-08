@@ -391,23 +391,27 @@ export function HeadToHead({ rows }) {
 /* ------------------------------------------------------------------ */
 /* PESTEL bottle labels                                                */
 /* ------------------------------------------------------------------ */
-const clsKey = (c) => (c.startsWith('Amenaza') ? 'bad' : c.startsWith('Oportunidad') ? 'ok' : 'mix')
+const balance = (d) => (d.opp === 0 ? { k: 'bad', t: 'Solo amenazas' } : d.ame > d.opp ? { k: 'mix', t: 'Predominan amenazas' } : { k: 'ok', t: 'Predominan oportunidades' })
 const LIQ = { bad: 'var(--cola)', mix: 'var(--caramel)', ok: '#1e7a4a' }
+const isOpp = (f) => f.clasificacion === 'Oportunidad'
 
 export function PestelBottles({ items, extras }) {
   const [i, setI] = useState(0)
   const it = items[i]
-  const k = clsKey(it.cls)
+  const b = balance(it)
   return (
     <div className="c3-pestel wide">
-      <div className="c3-pestel-shelf" role="tablist" aria-label="Factores PESTEL">
-        {items.map((p, j) => (
-          <button key={p.name} role="tab" aria-selected={i === j} className={`c3-pb ${i === j ? 'active' : ''} ${clsKey(p.cls)}`} onClick={() => (setI(j), playBlip(1 + j * 0.07))}>
-            <Bottle level={i === j ? 0.82 : 0.55} showCap stroke="var(--text)" glass="var(--surface-2)" strokeWidth={3} liquid={LIQ[clsKey(p.cls)]} bubbles={i === j} label={p.name.slice(0, 1)} />
-            <span className="c3-pb-name">{p.name}</span>
-            <span className="c3-pb-cls">{p.cls}</span>
-          </button>
-        ))}
+      <div className="c3-pestel-shelf" role="tablist" aria-label="Dimensiones PESTEL">
+        {items.map((p, j) => {
+          const pb = balance(p)
+          return (
+            <button key={p.name} role="tab" aria-selected={i === j} className={`c3-pb ${i === j ? 'active' : ''} ${pb.k}`} onClick={() => (setI(j), playBlip(1 + j * 0.07))}>
+              <Bottle level={0.3 + (p.total / 33) * 0.55} showCap stroke="var(--text)" glass="var(--surface-2)" strokeWidth={3} liquid={LIQ[pb.k]} bubbles={i === j} label={p.name.slice(0, 1)} />
+              <span className="c3-pb-name">{p.name}</span>
+              <span className="c3-pb-cls">{pb.t}</span>
+            </button>
+          )
+        })}
         <span className="c3-shelf-board" aria-hidden="true" />
       </div>
       <div className="c3-pestel-panel label-card" role="tabpanel" key={i}>
@@ -416,20 +420,31 @@ export function PestelBottles({ items, extras }) {
         </span>
         <div className="c3-pp-grid">
           <div>
-            <span className="eyebrow">Situación identificada</span>
-            <p>{it.sit}</p>
-          </div>
-          <div>
-            <span className="eyebrow">Impacto en KOF</span>
-            <p>{it.imp}</p>
-          </div>
-          <div>
-            <span className="eyebrow">Clasificación</span>
+            <span className="eyebrow">Oportunidades</span>
             <p>
-              <span className={`c3-cls ${k}`}>{it.cls}</span>
+              {it.opp} puntos · {it.factores.filter(isOpp).length} factores
+            </p>
+          </div>
+          <div>
+            <span className="eyebrow">Amenazas</span>
+            <p>
+              {it.ame} puntos · {it.factores.filter((f) => !isOpp(f)).length} factores
+            </p>
+          </div>
+          <div>
+            <span className="eyebrow">Balance ({it.total} puntos)</span>
+            <p>
+              <span className={`c3-cls ${b.k}`}>{b.t}</span>
             </p>
           </div>
         </div>
+        <ul className="c3-pp-factors">
+          {it.factores.map((f) => (
+            <li key={f.codigo} className={isOpp(f) ? 'opp' : 'ame'}>
+              <b>{f.codigo}</b> {f.factor} <span>{f.total} pts</span>
+            </li>
+          ))}
+        </ul>
         {extras[i]?.length > 0 && (
           <div className="c3-pp-data">
             {extras[i].map((d) => (
@@ -445,6 +460,192 @@ export function PestelBottles({ items, extras }) {
         ))}
       </div>
     </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* PESTEL matrix (Tabla 3.5): summary, factor cards, stacked chart     */
+/* ------------------------------------------------------------------ */
+export function PestelSummary({ factores }) {
+  const [ref, inView] = useInView({ threshold: 0.4 })
+  const opp = factores.filter(isOpp)
+  const ame = factores.filter((f) => !isOpp(f))
+  const pOpp = opp.reduce((a, f) => a + f.total, 0)
+  const pAme = ame.reduce((a, f) => a + f.total, 0)
+  const tiles = [
+    { v: factores.length, l: 'factores evaluados', k: '' },
+    { v: opp.length, l: 'oportunidades', k: 'opp' },
+    { v: ame.length, l: 'amenazas', k: 'ame' },
+  ]
+  return (
+    <div ref={ref} className={`c3-psum wide ${inView ? 'in' : ''}`}>
+      {tiles.map((t, i) => (
+        <Reveal key={t.l} delay={i * 0.08} className={`c3-psum-tile ${t.k}`}>
+          <b>
+            <CountUp value={t.v} />
+          </b>
+          <span>{t.l}</span>
+        </Reveal>
+      ))}
+      <Reveal delay={0.24} className="c3-psum-tile vs">
+        <div className="c3-psum-vs">
+          <b className="opp">
+            <CountUp value={pOpp} />
+          </b>
+          <span>contra</span>
+          <b className="ame">
+            <CountUp value={pAme} />
+          </b>
+        </div>
+        <div className="c3-psum-bar" aria-hidden="true">
+          <i className="opp" style={{ width: inView ? `${(pOpp / (pOpp + pAme)) * 100}%` : 0 }} />
+          <i className="ame" style={{ width: inView ? `${(pAme / (pOpp + pAme)) * 100}%` : 0 }} />
+        </div>
+        <span>
+          puntos de oportunidad y de amenaza (total {pOpp + pAme})
+        </span>
+      </Reveal>
+    </div>
+  )
+}
+
+const FILTERS = [
+  { k: 'all', t: 'Todas' },
+  { k: 'opp', t: 'Oportunidades' },
+  { k: 'ame', t: 'Amenazas' },
+]
+
+/** 3 × 3 grid: columns = tiempo, rows = impacto; filled cells = total. */
+function ScoreGrid({ tiempo, impacto }) {
+  return (
+    <span className="c3-pf-grid" aria-hidden="true">
+      {[3, 2, 1].flatMap((r) => [1, 2, 3].map((c) => <i key={`${r}${c}`} className={c <= tiempo && r <= impacto ? 'on' : ''} />))}
+    </span>
+  )
+}
+
+export function PestelMatrix({ caption, dims }) {
+  const [flt, setFlt] = useState('all')
+  const keep = (f) => flt === 'all' || (flt === 'opp') === isOpp(f)
+  const shown = dims.reduce((a, d) => a + d.factores.filter(keep).length, 0)
+  return (
+    <div className="c3-pm wide">
+      <div className="c3-pm-top">
+        <div className="doc-caption">{caption}</div>
+        <div className="c3-switch" role="group" aria-label="Filtrar factores PESTEL">
+          {FILTERS.map((f) => (
+            <button key={f.k} className={flt === f.k ? 'active' : ''} aria-pressed={flt === f.k} onClick={() => (setFlt(f.k), playBlip(f.k === 'opp' ? 1.2 : f.k === 'ame' ? 0.9 : 1))}>
+              {f.t}
+            </button>
+          ))}
+        </div>
+        <span className="muted c3-pm-count" aria-live="polite">
+          {shown} de 24 factores · tiempo × impacto, máximo 9 puntos
+        </span>
+      </div>
+      {dims.map((d, i) => {
+        const list = d.factores.filter(keep)
+        return (
+          <Reveal key={d.name} delay={i * 0.05} className="c3-pm-group">
+            <header>
+              <span className="c3-pm-letter">{d.name[0]}</span>
+              <h4>{d.name}</h4>
+              <span className="c3-pm-pts">
+                <b className="opp">{d.opp}</b> oportunidad · <b className="ame">{d.ame}</b> amenaza
+              </span>
+            </header>
+            <div className="c3-pm-cards" key={flt}>
+              {list.length === 0 && <p className="muted c3-pm-empty">Esta dimensión no tiene factores clasificados como oportunidad.</p>}
+              {list.map((f) => (
+                <article key={f.codigo} className={`c3-pf ${isOpp(f) ? 'opp' : 'ame'} ${f.total === 9 ? 'max' : ''}`}>
+                  <div className="c3-pf-head">
+                    <span className="c3-pf-code">{f.codigo}</span>
+                    <span className="c3-pf-cls">{f.clasificacion}</span>
+                  </div>
+                  <h5>{f.factor}</h5>
+                  <dl>
+                    <div>
+                      <dt>Tiempo</dt>
+                      <dd>
+                        {f.tiempo} ({f.tiempo_valor})
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Impacto</dt>
+                      <dd>
+                        {f.impacto} ({f.impacto_valor})
+                      </dd>
+                    </div>
+                  </dl>
+                  {f.total === 9 && <span className="c3-pf-max">Puntaje máximo</span>}
+                  <div className="c3-pf-foot">
+                    <ScoreGrid tiempo={f.tiempo_valor} impacto={f.impacto_valor} />
+                    <span className="c3-pf-total">
+                      <b>{f.total}</b>/9
+                    </span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </Reveal>
+        )
+      })}
+    </div>
+  )
+}
+
+export function PestelChart({ dims, figura }) {
+  const [ref, inView] = useInView({ threshold: 0.35 })
+  const [hi, setHi] = useState(null)
+  const MAX = 35
+  return (
+    <figure ref={ref} className={`c3-pchart wide ${inView ? 'in' : ''}`}>
+      <figcaption className="doc-caption">{figura.titulo}</figcaption>
+      <div className="c3-pchart-legend" aria-hidden="true">
+        <span className="opp">Oportunidades</span>
+        <span className="ame">Amenazas</span>
+      </div>
+      <div className="c3-pchart-plot" role="list" aria-label="Puntaje de oportunidades y amenazas por dimensión">
+        {[0, 5, 10, 15, 20, 25, 30, 35].map((y) => (
+          <span key={y} className="c3-pchart-grid" style={{ bottom: `${(y / MAX) * 100}%` }} aria-hidden="true">
+            <em>{y}</em>
+          </span>
+        ))}
+        {dims.map((d, i) => (
+          <div
+            key={d.name}
+            role="listitem"
+            className={`c3-pchart-col ${hi != null && hi !== i ? 'dim' : ''}`}
+            onMouseEnter={() => setHi(i)}
+            onMouseLeave={() => setHi(null)}
+            aria-label={`${d.name}: ${d.opp} puntos de oportunidad y ${d.ame} de amenaza, total ${d.total}`}
+          >
+            <div className="c3-pchart-stack" style={{ height: inView ? `${(d.total / MAX) * 100}%` : 0, transitionDelay: `${i * 0.08}s` }}>
+              <b className="c3-pchart-total">{d.total}</b>
+              {d.ame > 0 && (
+                <span className="ame" style={{ flexGrow: d.ame }}>
+                  {d.ame}
+                </span>
+              )}
+              {d.opp > 0 && (
+                <span className="opp" style={{ flexGrow: d.opp }}>
+                  {d.opp}
+                </span>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="c3-pchart-names" aria-hidden="true">
+        {dims.map((d) => (
+          <span key={d.name}>
+            <span className="full">{d.name}</span>
+            <span className="abbr">{d.name.slice(0, d.name === 'Ecológico' ? 4 : 3)}.</span>
+          </span>
+        ))}
+      </div>
+      <div className="doc-source">{figura.fuente}</div>
+    </figure>
   )
 }
 

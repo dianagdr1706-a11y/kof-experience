@@ -1,4 +1,4 @@
-// Generado a partir de public/docs/Proyecto_Final_KOF.docx (Capítulo III). Textos y cifras tal como aparecen en el documento.
+// Generado a partir de public/docs/Proyecto_Final_Administracion_Estrategica_KOF.docx (Capítulo III). Textos y cifras tal como aparecen en el documento.
 
 export const FODA_ITEMS = [
  [
@@ -432,9 +432,6 @@ export const MPC_TEXT = {
 export const PESTEL = [
  {
   "name": "Político",
-  "sit": "Políticas públicas de salud y modificaciones fiscales.",
-  "imp": "Presión sobre precios y demanda.",
-  "cls": "Amenaza alta",
   "text": [
    "Coca-Cola FEMSA desarrolla operaciones en mercados sujetos a diferentes políticas gubernamentales, comerciales y fiscales. Entre las medidas de mayor impacto destacan las políticas de salud pública orientadas a reducir el consumo excesivo de azúcar.",
    "En México, estas medidas han impulsado modificaciones fiscales aplicables a determinadas bebidas, lo que genera presiones sobre los precios y la demanda.",
@@ -443,9 +440,6 @@ export const PESTEL = [
  },
  {
   "name": "Económico",
-  "sit": "Inflación y volatilidad cambiaria.",
-  "imp": "Incremento de costos y variaciones en ingresos.",
-  "cls": "Amenaza alta",
   "text": [
    "La inflación, las variaciones cambiarias y el poder adquisitivo de los consumidores influyen directamente en los resultados de Coca-Cola FEMSA.",
    "El incremento en los costos de materias primas, energía, transporte y envases puede afectar sus márgenes operativos. Al mismo tiempo, las condiciones económicas pueden modificar las decisiones de compra hacia presentaciones más accesibles o retornables.",
@@ -455,9 +449,6 @@ export const PESTEL = [
  },
  {
   "name": "Social",
-  "sit": "Cambios en las preferencias de consumo.",
-  "imp": "Necesidad de diversificar el portafolio.",
-  "cls": "Mixto",
   "text": [
    "Los cambios en los hábitos de consumo representan uno de los principales desafíos para la industria de bebidas.",
    "Actualmente existe un mayor interés por productos con menor contenido de azúcar, alternativas de hidratación y presentaciones que respondan a diferentes necesidades de consumo.",
@@ -468,9 +459,6 @@ export const PESTEL = [
  },
  {
   "name": "Tecnológico",
-  "sit": "Digitalización y desarrollo de plataformas comerciales.",
-  "imp": "Mayor eficiencia y mejor relación con clientes.",
-  "cls": "Oportunidad alta",
   "text": [
    "La transformación digital se ha convertido en un elemento fundamental para mejorar la eficiencia y fortalecer la relación con los clientes.",
    "Coca-Cola FEMSA ha desarrollado Juntos+, plataforma que permite digitalizar pedidos, analizar información comercial y generar recomendaciones mediante herramientas de analítica.",
@@ -482,9 +470,6 @@ export const PESTEL = [
  },
  {
   "name": "Ecológico",
-  "sit": "Estrés hídrico y exigencias de sostenibilidad.",
-  "imp": "Riesgos productivos y necesidad de inversión ambiental.",
-  "cls": "Mixto",
   "text": [
    "La disponibilidad de agua, el cambio climático y la gestión de residuos representan condiciones importantes para las operaciones de Coca-Cola FEMSA.",
    "El agua es un recurso esencial para su proceso productivo, por lo que el estrés hídrico puede afectar la continuidad de determinadas instalaciones.",
@@ -495,9 +480,6 @@ export const PESTEL = [
  },
  {
   "name": "Legal",
-  "sit": "Actualización del IEPS y regulación de etiquetado.",
-  "imp": "Mayores obligaciones y ajustes comerciales.",
-  "cls": "Amenaza alta",
   "text": [
    "Coca-Cola FEMSA debe cumplir con diferentes disposiciones fiscales, sanitarias, laborales y ambientales en los países donde opera.",
    "En México, uno de los cambios más relevantes de 2026 corresponde a la actualización del Impuesto Especial sobre Producción y Servicios (IEPS).",
@@ -514,14 +496,6 @@ export const PESTEL_TEXT = {
   "El análisis PESTEL permite identificar los factores externos que influyen en el desempeño de una organización, considerando seis dimensiones: política, económica, social, tecnológica, ecológica y legal.",
   "Su aplicación en Coca-Cola FEMSA resulta relevante debido a la presencia de la empresa en diferentes países de América Latina, donde las condiciones económicas, regulatorias y sociales pueden variar considerablemente.",
   "Para este análisis se considera información correspondiente al cierre de 2025 y a los resultados acumulados al tercer trimestre de 2026."
- ],
- "fuente": "Fuente: elaboración propia con base en Coca-Cola FEMSA (2026a, 2026c, 2026d), INEGI (2026), DOF (2025) y PROFECO (2026).",
- "nota": "Nota: las clasificaciones corresponden a la valoración estratégica del equipo.",
- "interp": [
-  "Los resultados muestran que Coca-Cola FEMSA enfrenta un entorno con presiones principalmente económicas, regulatorias y ambientales.",
-  "El incremento del IEPS representa una de las amenazas más relevantes debido a su posible efecto sobre los precios y la demanda. A esto se suman la volatilidad cambiaria, el aumento de costos y los cambios en las preferencias del consumidor.",
-  "Por otra parte, la digitalización y la diversificación del portafolio ofrecen oportunidades de crecimiento. Plataformas como Juntos+ permiten mejorar la eficiencia comercial, mientras que el desarrollo de diferentes categorías de bebidas puede reducir la dependencia de los refrescos tradicionales.",
-  "En consecuencia, la empresa debe orientar sus estrategias hacia la adaptación comercial, la eficiencia operativa, la innovación tecnológica y el aprovechamiento responsable de los recursos naturales."
  ]
 }
 

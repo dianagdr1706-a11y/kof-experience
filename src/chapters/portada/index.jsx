@@ -64,7 +64,7 @@ export default function Portada() {
               <button className="btn white" onClick={() => scrollToId('intro', { offset: 0 })}>
                 Iniciar lectura
               </button>
-              <a className="btn hero-ghost" href="./docs/Proyecto_Final_KOF.docx" download>
+              <a className="btn hero-ghost" href="./docs/Proyecto_Final_Administracion_Estrategica_KOF.docx" download>
                 Descargar documento (Word)
               </a>
             </div>

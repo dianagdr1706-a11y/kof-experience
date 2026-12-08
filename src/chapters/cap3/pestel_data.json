@@ -1,0 +1,330 @@
+{
+ "tabla": "Tabla 3.5. Análisis PESTEL de Coca-Cola FEMSA",
+ "seccion": "3.4.7",
+ "escala": "total = tiempo (largo 3, mediano 2, corto 1) x impacto (alto 3, moderado 2, bajo 1)",
+ "resumen": {
+  "factores": 24,
+  "oportunidades": 8,
+  "amenazas": 16,
+  "puntos_oportunidades": 64,
+  "puntos_amenazas": 103,
+  "puntos_totales": 167,
+  "factores_con_9_puntos": 12
+ },
+ "dimensiones": [
+  {
+   "dimension": "Político",
+   "oportunidades": 0,
+   "amenazas": 25,
+   "total": 25
+  },
+  {
+   "dimension": "Económico",
+   "oportunidades": 9,
+   "amenazas": 12,
+   "total": 21
+  },
+  {
+   "dimension": "Social",
+   "oportunidades": 22,
+   "amenazas": 9,
+   "total": 31
+  },
+  {
+   "dimension": "Tecnológico",
+   "oportunidades": 18,
+   "amenazas": 15,
+   "total": 33
+  },
+  {
+   "dimension": "Ecológico",
+   "oportunidades": 15,
+   "amenazas": 18,
+   "total": 33
+  },
+  {
+   "dimension": "Legal",
+   "oportunidades": 0,
+   "amenazas": 24,
+   "total": 24
+  }
+ ],
+ "factores": [
+  {
+   "dimension": "Político",
+   "codigo": "P1",
+   "factor": "Políticas públicas para reducir el consumo de azúcar",
+   "tiempo": "Largo",
+   "tiempo_valor": 3,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 9,
+   "clasificacion": "Amenaza"
+  },
+  {
+   "dimension": "Político",
+   "codigo": "P2",
+   "factor": "Cambios en las prioridades fiscales de los gobiernos",
+   "tiempo": "Mediano",
+   "tiempo_valor": 2,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 6,
+   "clasificacion": "Amenaza"
+  },
+  {
+   "dimension": "Político",
+   "codigo": "P3",
+   "factor": "Incertidumbre política e institucional regional",
+   "tiempo": "Largo",
+   "tiempo_valor": 3,
+   "impacto": "Moderado",
+   "impacto_valor": 2,
+   "total": 6,
+   "clasificacion": "Amenaza"
+  },
+  {
+   "dimension": "Político",
+   "codigo": "P4",
+   "factor": "Diferencias de políticas comerciales entre países",
+   "tiempo": "Mediano",
+   "tiempo_valor": 2,
+   "impacto": "Moderado",
+   "impacto_valor": 2,
+   "total": 4,
+   "clasificacion": "Amenaza"
+  },
+  {
+   "dimension": "Económico",
+   "codigo": "E1",
+   "factor": "Inflación y encarecimiento de insumos",
+   "tiempo": "Corto",
+   "tiempo_valor": 1,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 3,
+   "clasificacion": "Amenaza"
+  },
+  {
+   "dimension": "Económico",
+   "codigo": "E2",
+   "factor": "Volatilidad de los tipos de cambio",
+   "tiempo": "Corto",
+   "tiempo_valor": 1,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 3,
+   "clasificacion": "Amenaza"
+  },
+  {
+   "dimension": "Económico",
+   "codigo": "E3",
+   "factor": "Reducción del poder adquisitivo del consumidor",
+   "tiempo": "Mediano",
+   "tiempo_valor": 2,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 6,
+   "clasificacion": "Amenaza"
+  },
+  {
+   "dimension": "Económico",
+   "codigo": "E4",
+   "factor": "Expansión de la demanda en Sudamérica",
+   "tiempo": "Largo",
+   "tiempo_valor": 3,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 9,
+   "clasificacion": "Oportunidad"
+  },
+  {
+   "dimension": "Social",
+   "codigo": "S1",
+   "factor": "Preferencia por bebidas con menos azúcar",
+   "tiempo": "Largo",
+   "tiempo_valor": 3,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 9,
+   "clasificacion": "Oportunidad"
+  },
+  {
+   "dimension": "Social",
+   "codigo": "S2",
+   "factor": "Mayor demanda de agua y bebidas no carbonatadas",
+   "tiempo": "Largo",
+   "tiempo_valor": 3,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 9,
+   "clasificacion": "Oportunidad"
+  },
+  {
+   "dimension": "Social",
+   "codigo": "S3",
+   "factor": "Preferencia por presentaciones retornables y familiares",
+   "tiempo": "Mediano",
+   "tiempo_valor": 2,
+   "impacto": "Moderado",
+   "impacto_valor": 2,
+   "total": 4,
+   "clasificacion": "Oportunidad"
+  },
+  {
+   "dimension": "Social",
+   "codigo": "S4",
+   "factor": "Menor aceptación de refrescos azucarados",
+   "tiempo": "Largo",
+   "tiempo_valor": 3,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 9,
+   "clasificacion": "Amenaza"
+  },
+  {
+   "dimension": "Tecnológico",
+   "codigo": "T1",
+   "factor": "Digitalización del comercio B2B y canal tradicional",
+   "tiempo": "Largo",
+   "tiempo_valor": 3,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 9,
+   "clasificacion": "Oportunidad"
+  },
+  {
+   "dimension": "Tecnológico",
+   "codigo": "T2",
+   "factor": "Avances en analítica de datos e inteligencia artificial",
+   "tiempo": "Largo",
+   "tiempo_valor": 3,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 9,
+   "clasificacion": "Oportunidad"
+  },
+  {
+   "dimension": "Tecnológico",
+   "codigo": "T3",
+   "factor": "Complejidad de integración y modernización de sistemas",
+   "tiempo": "Mediano",
+   "tiempo_valor": 2,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 6,
+   "clasificacion": "Amenaza"
+  },
+  {
+   "dimension": "Tecnológico",
+   "codigo": "T4",
+   "factor": "Amenazas a la seguridad y protección de datos",
+   "tiempo": "Largo",
+   "tiempo_valor": 3,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 9,
+   "clasificacion": "Amenaza"
+  },
+  {
+   "dimension": "Ecológico",
+   "codigo": "E1",
+   "factor": "Escasez de agua y estrés hídrico",
+   "tiempo": "Largo",
+   "tiempo_valor": 3,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 9,
+   "clasificacion": "Amenaza"
+  },
+  {
+   "dimension": "Ecológico",
+   "codigo": "E2",
+   "factor": "Cambio climático y eventos meteorológicos extremos",
+   "tiempo": "Largo",
+   "tiempo_valor": 3,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 9,
+   "clasificacion": "Amenaza"
+  },
+  {
+   "dimension": "Ecológico",
+   "codigo": "E3",
+   "factor": "Demanda de economía circular y reciclaje de PET",
+   "tiempo": "Largo",
+   "tiempo_valor": 3,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 9,
+   "clasificacion": "Oportunidad"
+  },
+  {
+   "dimension": "Ecológico",
+   "codigo": "E4",
+   "factor": "Disponibilidad de tecnologías de energía renovable",
+   "tiempo": "Largo",
+   "tiempo_valor": 3,
+   "impacto": "Moderado",
+   "impacto_valor": 2,
+   "total": 6,
+   "clasificacion": "Oportunidad"
+  },
+  {
+   "dimension": "Legal",
+   "codigo": "L1",
+   "factor": "Incremento del IEPS a bebidas en México en 2026",
+   "tiempo": "Corto",
+   "tiempo_valor": 1,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 3,
+   "clasificacion": "Amenaza"
+  },
+  {
+   "dimension": "Legal",
+   "codigo": "L2",
+   "factor": "Requisitos de etiquetado frontal (NOM-051)",
+   "tiempo": "Mediano",
+   "tiempo_valor": 2,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 6,
+   "clasificacion": "Amenaza"
+  },
+  {
+   "dimension": "Legal",
+   "codigo": "L3",
+   "factor": "Obligaciones sanitarias y laborales",
+   "tiempo": "Largo",
+   "tiempo_valor": 3,
+   "impacto": "Moderado",
+   "impacto_valor": 2,
+   "total": 6,
+   "clasificacion": "Amenaza"
+  },
+  {
+   "dimension": "Legal",
+   "codigo": "L4",
+   "factor": "Exigencias legales de protección ambiental",
+   "tiempo": "Largo",
+   "tiempo_valor": 3,
+   "impacto": "Alto",
+   "impacto_valor": 3,
+   "total": 9,
+   "clasificacion": "Amenaza"
+  }
+ ],
+ "fuente": "Fuente: elaboración propia con base en Coca-Cola FEMSA (2026a, 2026c, 2026d), INEGI (2026), DOF (2025) y PROFECO (2026).",
+ "nota": "Nota: el puntaje total es el resultado de multiplicar el tiempo (largo = 3, mediano = 2, corto = 1) por el impacto (alto = 3, moderado = 2, bajo = 1), por lo que el máximo es 9 puntos. La clasificación indica si el factor representa una oportunidad o una amenaza para la empresa.",
+ "figura": {
+  "titulo": "Figura 3.4. Puntaje del análisis PESTEL por dimensión",
+  "fuente": "Fuente: elaboración propia con base en la Tabla 3.5."
+ },
+ "interpretacion": [
+  "El análisis de los 24 factores muestra un entorno con más amenazas que oportunidades. De los 24 factores, 16 se clasifican como amenaza y 8 como oportunidad, y entre ambos grupos suman 167 puntos, de los cuales 103 corresponden a amenazas y 64 a oportunidades. Esto confirma que la presión del entorno es alta, aunque las oportunidades se concentran en factores de largo plazo y alto impacto, lo que deja espacio para crecer si la empresa se adapta a tiempo.",
+  "Las dimensiones con mayor puntaje son la tecnológica y la ecológica con 33 puntos cada una, seguidas de la social con 31. La política (25 puntos) y la legal (24 puntos) concentran únicamente amenazas, mientras que la económica es la de menor puntaje (21) y la única donde la oportunidad principal es la expansión de la demanda en Sudamérica. La Figura 3.4 resume este reparto.",
+  "Doce factores alcanzan el puntaje máximo de 9 puntos y se dividen por igual entre amenazas y oportunidades. Las seis amenazas son las políticas públicas para reducir el consumo de azúcar, la menor aceptación de refrescos azucarados, la seguridad y protección de datos, la escasez de agua, el cambio climático y las exigencias legales de protección ambiental. Las seis oportunidades son la demanda en Sudamérica, la preferencia por bebidas con menos azúcar, la mayor demanda de agua y bebidas no carbonatadas, la digitalización del comercio B2B, la analítica de datos con inteligencia artificial y la economía circular del PET.",
+  "El incremento del IEPS en 2026, la inflación y la volatilidad cambiaria obtienen solo 3 puntos porque su plazo es corto, pero su impacto es alto y ya se reflejan en las premisas de los escenarios del Capítulo V. Por lo tanto, las estrategias deben aprovechar la digitalización, la analítica y la diversificación hacia bebidas con menos azúcar y agua, y al mismo tiempo reducir la exposición a la regulación del azúcar, al estrés hídrico y a los riesgos de seguridad de datos."
+ ]
+}

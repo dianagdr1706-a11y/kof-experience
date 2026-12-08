@@ -14,7 +14,7 @@ export default function Footer() {
         <p style={{ margin: '4px 0 18px' }}>
           IPN · UPIICSA · Administración Estratégica · {TEAM.group} · Docente: {TEAM.teacher}
         </p>
-        <a className="btn white" href="./docs/Proyecto_Final_KOF.docx" download>
+        <a className="btn white" href="./docs/Proyecto_Final_Administracion_Estrategica_KOF.docx" download>
           Descargar el documento completo
         </a>
         <p style={{ marginTop: 26 }}>
