@@ -6,12 +6,16 @@ import { playBlip, playFizz, setSound, useSound } from './sound.js'
 import { TEAM } from '../chapters/team.js'
 
 const CAPS = [
-  { l: '4%', t: '18%', s: 64, r: -18, d: 0 },
-  { l: '62%', t: '30%', s: 42, r: 24, d: 1.2 },
-  { l: '90%', t: '14%', s: 56, r: 40, d: 0.6 },
-  { l: '56%', t: '78%', s: 48, r: -35, d: 1.8 },
-  { l: '93%', t: '70%', s: 38, r: 12, d: 2.4 },
+  { l: '6%', t: '14%', s: 74, r: -18, d: 0, z: 1.6, red: true },
+  { l: '30%', t: '78%', s: 46, r: 24, d: 1.2, z: 0.8 },
+  { l: '88%', t: '10%', s: 58, r: 40, d: 0.6, z: 1.2 },
+  { l: '46%', t: '8%', s: 34, r: -35, d: 1.8, z: 0.5, red: true },
+  { l: '94%', t: '76%', s: 82, r: 12, d: 2.4, z: 2, red: true },
+  { l: '2%', t: '80%', s: 40, r: 70, d: 3, z: 1 },
+  { l: '64%', t: '84%', s: 30, r: -60, d: 2, z: 0.6 },
 ]
+
+const MARQUEE = 'COCA-COLA FEMSA · ADMINISTRACIÓN ESTRATÉGICA · IPN · UPIICSA · 6CM60 · '
 
 const SPRAY = Array.from({ length: 22 }, (_, k) => ({ a: -150 + (k / 21) * 120 + ((k * 37) % 11) - 5, d: 70 + ((k * 53) % 90), s: 6 + ((k * 29) % 12) }))
 
@@ -160,19 +164,20 @@ export default function Cover({ onOpen }) {
     return () => window.removeEventListener('keydown', k)
   })
 
+  const parallax = (e) => {
+    const el = e.currentTarget
+    el.style.setProperty('--mx', ((e.clientX / innerWidth) * 2 - 1).toFixed(3))
+    el.style.setProperty('--my', ((e.clientY / innerHeight) * 2 - 1).toFixed(3))
+  }
+
   if (state === 'gone') return null
   return (
-    <div className={`cover ${state}`} role="dialog" aria-label="Portada del Proyecto Final">
+    <div className={`cover ${state}`} role="dialog" aria-label="Portada del Proyecto Final" onPointerMove={parallax}>
       <div className="cover-glow" aria-hidden="true" />
-      <Ribbon className="cover-ribbon" />
-      <Condensation count={90} seed={42} />
+      <div className="cover-bigtext" aria-hidden="true">KOF</div>
+      <Condensation count={70} seed={42} />
       {state === 'opening' && <Bubbles count={70} seed={9} maxSize={30} />}
       <CoverCursor />
-      <div className="cover-caps" aria-hidden="true">
-        {CAPS.map((c, i) => (
-          <CrownCap key={i} size={c.s} className="cover-cap" style={{ left: c.l, top: c.t, '--r': `${c.r}deg`, '--d': `${c.d}s` }} color="#fff" ring="var(--red)" text={i % 2 ? '' : 'KOF'} />
-        ))}
-      </div>
 
       <header className="cover-top">
         <img src="./media/logo-ipn.png" alt="Instituto Politécnico Nacional" />
@@ -184,63 +189,87 @@ export default function Cover({ onOpen }) {
         <img src="./media/logo-upiicsa.png" alt="UPIICSA" />
       </header>
 
-      <div className="cover-main">
-        <div className="cover-text">
-          <div className="cover-label">
-            <span>Proyecto Final</span>
-            <span>Administración Estratégica</span>
+      <div className="cover-stage">
+        <div className="cover-band" aria-hidden="true">
+          <div className="cover-marquee">
+            <span>{MARQUEE.repeat(4)}</span>
+            <span>{MARQUEE.repeat(4)}</span>
           </div>
-          <h1>
-            Análisis y diseño estratégico de <em>Coca-Cola FEMSA</em>
-          </h1>
-          <p className="cover-sub">Diagnóstico interno y externo, formulación de estrategias, escenarios e implementación 2027</p>
-          <dl className="cover-team">
-            <dt>Integrantes</dt>
-            <dd>
-              <ul>
-                {TEAM.members.map((m) => (
-                  <li key={m}>{m}</li>
-                ))}
-              </ul>
-            </dd>
-            <dd className="cover-team-meta">
-              <span>
-                <small>Docente</small> {TEAM.teacher}
-              </span>
-              <span>
-                <small>Grupo</small> 6CM60
-              </span>
-            </dd>
-          </dl>
+          <Ribbon className="cover-ribbon" />
+          <div className="cover-marquee bottom">
+            <span>{MARQUEE.repeat(4)}</span>
+            <span>{MARQUEE.repeat(4)}</span>
+          </div>
+        </div>
+        <div className="cover-floor" aria-hidden="true" />
+
+        <div className="cover-caps" aria-hidden="true">
+          {CAPS.map((c, i) => (
+            <span key={i} className="cover-cap-wrap" style={{ left: c.l, top: c.t, '--z': c.z, '--i': i }}>
+              <CrownCap size={c.s} className="cover-cap" style={{ '--r': `${c.r}deg`, '--d': `${c.d}s` }} color={c.red ? 'var(--red)' : '#fff'} ring={c.red ? '#fff' : 'var(--red)'} text={i % 2 ? '' : 'KOF'} />
+            </span>
+          ))}
         </div>
 
-        <button
-          className={`cover-bottle ${pull > 0 && state === 'closed' ? 'pulling' : ''} ${state}`}
-          style={{ '--p': state === 'opening' ? 1 : pull }}
-          onPointerDown={onDown}
-          onClick={onClick}
-          aria-label="Destapar la botella e ingresar al proyecto"
-        >
-          <span className="cover-seal" aria-hidden="true">
-            <img src="./media/logo-coca-cola-femsa.png" alt="" />
-          </span>
-          <span className="cover-bottle-art">
-            <Bottle level={0.86} capOff={state === 'opening'} label="KOF" stroke="#fff" glass="rgba(255,255,255,.15)" strokeWidth={3} />
-            <span className="cover-cap-ring" aria-hidden="true" />
-            <span className="cover-pull-arrow" aria-hidden="true">↑</span>
-            {state === 'opening' && (
-              <span className="cover-spray" aria-hidden="true">
-                {SPRAY.map((d, k) => (
-                  <i key={k} style={{ '--a': `${d.a}deg`, '--dist': `${d.d}px`, '--s': `${d.s}px`, '--k': k }} />
-                ))}
+        <div className="cover-main">
+          <div className="cover-text">
+            <div className="cover-label">
+              <span>Proyecto Final</span>
+              <span>Administración Estratégica</span>
+            </div>
+            <h1>
+              <small>Análisis y diseño estratégico de</small>
+              <span className="cover-brand">
+                <span>Coca-Cola</span>
+                <span>FEMSA</span>
               </span>
-            )}
-          </span>
-          <span className="cover-meter" aria-hidden="true">
-            <i style={{ width: `${(state === 'opening' ? 1 : pull) * 100}%` }} />
-          </span>
-          <span className="cover-hint">{state === 'opening' ? '¡Destapada!' : pull > 0 ? `Presión ${Math.round(pull * 100)}%` : 'Arrastra la corcholata hacia arriba'}</span>
-        </button>
+            </h1>
+            <p className="cover-sub">Diagnóstico interno y externo · Estrategias · Escenarios · Implementación 2027</p>
+          </div>
+
+          <button
+            className={`cover-bottle ${pull > 0 && state === 'closed' ? 'pulling' : ''} ${state}`}
+            style={{ '--p': state === 'opening' ? 1 : pull }}
+            onPointerDown={onDown}
+            onClick={onClick}
+            aria-label="Destapar la botella e ingresar al proyecto"
+          >
+            <span className="cover-bottle-art">
+              <Bottle level={0.9} capOff={state === 'opening'} label="KOF" stroke="#fff" glass="rgba(255,255,255,.12)" strokeWidth={3} />
+              <span className="cover-cap-ring" aria-hidden="true" />
+              <span className="cover-pull-arrow" aria-hidden="true">↑</span>
+              {state === 'opening' && (
+                <span className="cover-spray" aria-hidden="true">
+                  {SPRAY.map((d, k) => (
+                    <i key={k} style={{ '--a': `${d.a}deg`, '--dist': `${d.d}px`, '--s': `${d.s}px`, '--k': k }} />
+                  ))}
+                </span>
+              )}
+            </span>
+            <span className="cover-meter" aria-hidden="true">
+              <i style={{ width: `${(state === 'opening' ? 1 : pull) * 100}%` }} />
+            </span>
+            <span className="cover-hint">{state === 'opening' ? '¡Destapada!' : pull > 0 ? `Presión ${Math.round(pull * 100)}%` : 'Arrastra la corcholata hacia arriba'}</span>
+          </button>
+
+          <div className="cover-card">
+            <img className="cover-card-logo" src="./media/logo-coca-cola-femsa.png" alt="Coca-Cola FEMSA" />
+            <dl className="cover-team">
+              <dt>Integrantes</dt>
+              <dd>
+                <ul>
+                  {TEAM.members.map((m) => (
+                    <li key={m}>{m}</li>
+                  ))}
+                </ul>
+              </dd>
+              <dt>Docente</dt>
+              <dd>{TEAM.teacher}</dd>
+              <dt>Grupo</dt>
+              <dd>6CM60</dd>
+            </dl>
+          </div>
+        </div>
       </div>
 
       <footer className="cover-bottom">
