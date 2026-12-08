@@ -57,3 +57,41 @@ export function Wave({ color = 'var(--bg)', flip = false, className = '' }) {
     </svg>
   )
 }
+
+const CAP_TEETH = 21
+const CAP_PATH = (() => {
+  const pts = []
+  for (let k = 0; k < CAP_TEETH * 2; k++) {
+    const a = (k / (CAP_TEETH * 2)) * Math.PI * 2
+    const r = k % 2 ? 44 : 50
+    pts.push(`${(50 + r * Math.cos(a)).toFixed(2)},${(50 + r * Math.sin(a)).toFixed(2)}`)
+  }
+  return `M${pts.join('L')}Z`
+})()
+
+/** Crown cap (corcholata) seen from above. */
+export function CrownCap({ size = 60, color = 'var(--red)', ring = '#fff', text = 'KOF', className = '', style }) {
+  return (
+    <svg className={`crown-cap ${className}`} viewBox="0 0 100 100" width={size} height={size} style={style} aria-hidden="true">
+      <path d={CAP_PATH} fill={color} stroke="rgba(0,0,0,.18)" strokeWidth="1" />
+      <circle cx="50" cy="50" r="37" fill="none" stroke={ring} strokeWidth="3" />
+      <circle cx="50" cy="50" r="31" fill="none" stroke={ring} strokeOpacity=".35" strokeWidth="1.2" />
+      <ellipse cx="38" cy="34" rx="16" ry="8" fill="#fff" opacity=".22" transform="rotate(-30 38 34)" />
+      {text && (
+        <text x="50" y="57" textAnchor="middle" fontSize="20" fontWeight="900" fill={ring} letterSpacing="1">
+          {text}
+        </text>
+      )}
+    </svg>
+  )
+}
+
+/** Large white "dynamic ribbon" swoosh, drawn as two flowing bands. */
+export function Ribbon({ className = '' }) {
+  return (
+    <svg className={`ribbon ${className}`} viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true">
+      <path className="ribbon-band" d="M-20,250 C260,120 520,110 760,190 C1000,270 1220,250 1460,150 L1460,200 C1230,300 990,330 740,250 C500,175 270,185 -20,320 Z" fill="#fff" />
+      <path className="ribbon-line" d="M-20,350 C300,230 560,230 800,290 C1040,350 1250,330 1460,250" fill="none" stroke="#fff" strokeWidth="5" strokeOpacity=".55" />
+    </svg>
+  )
+}

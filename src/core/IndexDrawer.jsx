@@ -30,7 +30,7 @@ export default function IndexDrawer({ open, onClose }) {
                 <span className="index-stop">{c.meta.roman || String(c.meta.stop).padStart(2, '0')}</span>
                 <span>
                   {c.meta.title}
-                  <small>{c.meta.creative}</small>
+                  {c.meta.kicker && c.meta.kicker !== c.meta.title && <small>{c.meta.kicker}</small>}
                 </span>
               </button>
               {c.meta.sections?.length > 0 && (
