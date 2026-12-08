@@ -42,6 +42,7 @@ function KofQuiz() {
   const [picked, setPicked] = useState(null)
   const [results, setResults] = useState([])
   const [done, setDone] = useState(false)
+  const [toastCount, setToastCount] = useState(0)
 
   const total = QUIZ_QUESTIONS.length
   const score = results.filter(Boolean).length
@@ -156,7 +157,7 @@ function KofQuiz() {
         ) : (
           <div className="con-brindis" role="status">
             <span className="pill red">¡Salud! · Quiz completado</span>
-            <div className="con-clink-stage" aria-hidden="true">
+            <div className="con-clink-stage" key={toastCount} aria-hidden="true">
               <div className="con-clink-bottle left">
                 <Bottle level={Math.max(0.25, level)} showCap={false} stroke="var(--red)" glass="rgba(228,30,43,0.08)" label="KOF" />
               </div>
@@ -172,7 +173,14 @@ function KofQuiz() {
             <h3 className="con-rank">{rank.title}</h3>
             <p style={{ maxWidth: '46ch', margin: 0 }}>{rank.msg}</p>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center', marginTop: 6 }}>
-              <button className="btn" onClick={() => (playClink(), playFizz())}>
+              <button
+                className="btn"
+                onClick={() => {
+                  setToastCount((c) => c + 1)
+                  playClink()
+                  playFizz()
+                }}
+              >
                 ¡Brindar otra vez!
               </button>
               <button className="btn ghost" onClick={restart}>
