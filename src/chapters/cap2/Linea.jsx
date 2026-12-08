@@ -142,7 +142,11 @@ export function LineaEmbotellado() {
           ‹
         </button>
         <input type="range" min={0} max={HITOS.length - 1} value={i} onChange={(e) => go(nearest(+e.target.value))} onKeyDown={(e) => {
-            if (e.key === ' ') return e.stopPropagation()
+            if (e.key === ' ') {
+              e.preventDefault()
+              e.stopPropagation()
+              return
+            }
             const dir = { ArrowRight: 1, ArrowUp: 1, PageUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: -1 }[e.key]
             if (!dir) return
             e.preventDefault()
