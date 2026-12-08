@@ -357,7 +357,8 @@ html,body{overflow-x:clip}
 .eyebrow,.callout-title,.c2-dir-card>b,.c5-pills b,.c5-kpi-nums .meta,.c5-tres-stats b{color:var(--red-text)}
 .callout-alerta .callout-title,.c3-pb.mix .c3-pb-cls,.c3-stamp.warn{color:#7f5300}
 [data-theme='zero'] .callout-alerta .callout-title,[data-theme='zero'] .c3-stamp.warn{color:#f2b01e}
-.c3-h2h-side .eyebrow,.c3-hybrid .on small,.piso small,.piso-trat,.c2-org-node span{color:#fff;opacity:1}
+.c3-h2h-side .eyebrow,.c3-hybrid .on small,.piso small,.piso-trat{color:#fff;opacity:1}
+.c2-org-node span{opacity:1}
 .c2-mezcla-bar small{opacity:1}
 .c2-bar-g{color:#11663a}
 .c3-cell-n{opacity:.85}
