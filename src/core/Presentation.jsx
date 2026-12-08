@@ -46,6 +46,11 @@ export default function Presentation({ active, onExit }) {
   useEffect(() => {
     if (!active) return
     const key = (e) => {
+      const t = e.target
+      const typing = t.closest?.('input, textarea, select, [contenteditable="true"], [role="slider"]')
+      const control = t.closest?.('button, a[href], summary, [role="button"], [role="checkbox"], [role="radio"], [role="tab"], [role="switch"], [tabindex]:not([tabindex="-1"])')
+      if (typing && e.key !== 'Escape') return
+      if (control && (e.key === ' ' || e.key === 'Enter')) return
       if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) (e.preventDefault(), go(i + 1))
       else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) (e.preventDefault(), go(i - 1))
       else if (e.key === 'Escape') onExit()
