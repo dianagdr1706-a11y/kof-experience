@@ -145,7 +145,7 @@ function GlosarioInteractivo() {
 function FuentesInteractivas() {
   const [query, setQuery] = useState('')
   const [group, setGroup] = useState('Todas')
-  const [copiedId, setCopiedId] = useState(null)
+  const [copyState, setCopyState] = useState({ id: null, ok: true })
 
   const filtered = useMemo(() => {
     const q = normalize(query.trim())
@@ -169,13 +169,29 @@ function FuentesInteractivas() {
       .filter((g) => g.items.length > 0)
   }, [filtered])
 
-  const copyRef = (item) => {
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(item.citation).catch(() => {})
+  const copyRef = async (item) => {
+    let ok = false
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(item.citation)
+        ok = true
+      } else {
+        const ta = document.createElement('textarea')
+        ta.value = item.citation
+        ta.setAttribute('readonly', '')
+        ta.style.position = 'fixed'
+        ta.style.opacity = '0'
+        document.body.appendChild(ta)
+        ta.select()
+        ok = document.execCommand('copy')
+        document.body.removeChild(ta)
+      }
+    } catch {
+      ok = false
     }
-    setCopiedId(item.id)
-    playBlip(1.2)
-    setTimeout(() => setCopiedId((cur) => (cur === item.id ? null : cur)), 1800)
+    setCopyState({ id: item.id, ok })
+    playBlip(ok ? 1.2 : 0.75)
+    setTimeout(() => setCopyState((cur) => (cur.id === item.id ? { id: null, ok: true } : cur)), 1800)
   }
 
   return (
@@ -240,7 +256,7 @@ function FuentesInteractivas() {
                     <span className="pill">{item.group}</span>
                     <div className="anx-ref-actions">
                       <button className="anx-mini-btn" onClick={() => copyRef(item)}>
-                        {copiedId === item.id ? '✓ Copiada' : 'Copiar APA'}
+                        {copyState.id === item.id ? (copyState.ok ? '✓ Copiada' : 'No se pudo copiar') : 'Copiar APA'}
                       </button>
                       {item.url && (
                         <a className="anx-mini-btn" href={item.url} target="_blank" rel="noopener noreferrer">
