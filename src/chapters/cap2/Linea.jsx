@@ -28,9 +28,14 @@ export function LineaEmbotellado() {
     for (let k = from + dir; k >= 0 && k < HITOS.length; k += dir) if (fits(k)) return k
     return -1
   }
-  const step = (dir) => {
-    const k = nextFrom(i, dir)
-    if (k >= 0) go(k)
+  const step = (dir, n = 1) => {
+    let k = i
+    for (let m = 0; m < n; m++) {
+      const next = nextFrom(k, dir)
+      if (next < 0) break
+      k = next
+    }
+    if (k !== i) go(k)
   }
   const nearest = (v) => {
     if (fits(v)) return v
@@ -137,11 +142,12 @@ export function LineaEmbotellado() {
           ‹
         </button>
         <input type="range" min={0} max={HITOS.length - 1} value={i} onChange={(e) => go(nearest(+e.target.value))} onKeyDown={(e) => {
+            if (e.key === ' ') return e.stopPropagation()
             const dir = { ArrowRight: 1, ArrowUp: 1, PageUp: 1, ArrowLeft: -1, ArrowDown: -1, PageDown: -1 }[e.key]
             if (!dir) return
             e.preventDefault()
             e.stopPropagation()
-            step(dir)
+            step(dir, e.key.startsWith('Page') ? 3 : 1)
           }}
           aria-label="Año"
         />
