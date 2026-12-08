@@ -623,12 +623,12 @@ export function PestelChart({ dims, figura }) {
             <div className="c3-pchart-stack" style={{ height: inView ? `${(d.total / MAX) * 100}%` : 0, transitionDelay: `${i * 0.08}s` }}>
               <b className="c3-pchart-total">{d.total}</b>
               {d.ame > 0 && (
-                <span className="ame" style={{ flexGrow: d.ame }}>
+                <span className="ame" style={{ flex: `${d.ame} 1 0` }}>
                   {d.ame}
                 </span>
               )}
               {d.opp > 0 && (
-                <span className="opp" style={{ flexGrow: d.opp }}>
+                <span className="opp" style={{ flex: `${d.opp} 1 0` }}>
                   {d.opp}
                 </span>
               )}
