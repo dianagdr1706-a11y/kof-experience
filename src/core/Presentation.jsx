@@ -15,6 +15,7 @@ export default function Presentation({ active, onExit }) {
   const [wipe, setWipe] = useState(null)
   const lastChapter = useRef(null)
   const lockUntil = useRef(0)
+  const overviewRef = useRef(null)
 
   useEffect(() => {
     if (!active) return
@@ -52,6 +53,13 @@ export default function Presentation({ active, onExit }) {
     lastChapter.current = ch?.id
     return () => el.classList.remove('slide-on')
   }, [active, slides, i])
+
+  useEffect(() => {
+    if (!overview) return
+    const prev = document.activeElement
+    overviewRef.current?.querySelector('button')?.focus()
+    return () => prev?.focus?.()
+  }, [overview])
 
   useEffect(() => {
     if (!wipe) return
@@ -96,6 +104,18 @@ export default function Presentation({ active, onExit }) {
   useEffect(() => {
     if (!active) return
     const key = (e) => {
+      if (overview) {
+        if (e.key === 'Escape' || e.key.toLowerCase() === 'g') (e.preventDefault(), setOverview(false))
+        else if (e.key === 'Tab') {
+          const items = [...(overviewRef.current?.querySelectorAll('button') ?? [])]
+          const first = items[0]
+          const last = items[items.length - 1]
+          if (!overviewRef.current?.contains(document.activeElement)) (e.preventDefault(), first?.focus())
+          else if (e.shiftKey && document.activeElement === first) (e.preventDefault(), last?.focus())
+          else if (!e.shiftKey && document.activeElement === last) (e.preventDefault(), first?.focus())
+        }
+        return
+      }
       const t = e.target
       const typing = t.closest?.('input, textarea, select, [contenteditable="true"], [role="slider"]')
       const control = t.closest?.('button, a[href], summary, [role="button"], [role="checkbox"], [role="radio"], [role="tab"], [role="switch"], [tabindex]:not([tabindex="-1"])')
@@ -105,7 +125,7 @@ export default function Presentation({ active, onExit }) {
       else if (['ArrowLeft', 'PageUp'].includes(e.key)) (e.preventDefault(), go(i - 1))
       else if (e.key === 'Home') (e.preventDefault(), go(0))
       else if (e.key === 'End') (e.preventDefault(), go(slides.length - 1))
-      else if (e.key === 'Escape') overview ? setOverview(false) : onExit()
+      else if (e.key === 'Escape') onExit()
       else if (e.key.toLowerCase() === 'g') setOverview((v) => !v)
     }
     window.addEventListener('keydown', key)
@@ -138,7 +158,7 @@ export default function Presentation({ active, onExit }) {
       )}
 
       {overview && (
-        <div className="present-overview" role="dialog" aria-label="Vista general de diapositivas">
+        <div className="present-overview" role="dialog" aria-modal="true" aria-label="Vista general de diapositivas" ref={overviewRef} data-lenis-prevent>
           <div className="present-overview-head">
             <b>Vista general</b>
             <button onClick={() => setOverview(false)}>Cerrar (Esc)</button>
