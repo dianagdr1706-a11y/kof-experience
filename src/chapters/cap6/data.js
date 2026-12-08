@@ -256,7 +256,8 @@ export const TABLERO_KPIS = [
     amarillo: '0% a 2.4%',
     rojo: 'Negativo',
     responsable: 'Crecimiento',
-    correctiveId: 'volumen-mx',
+    correctiveId: null,
+    redNote: 'Revisar el volumen por país; si la caída se concentra en México, activar la acción «Volumen negativo en México» de la Tabla 6.5.',
   },
   {
     id: 'no-refrescos',
@@ -267,7 +268,8 @@ export const TABLERO_KPIS = [
     amarillo: '25.5% a 26.4%',
     rojo: 'Menos de 25.5%',
     responsable: 'Crecimiento',
-    correctiveId: 'volumen-mx',
+    correctiveId: null,
+    redNote: 'La Tabla 6.5 no define una acción específica; revisar el avance de la diversificación del portafolio (agua, lácteos y bebidas no carbonatadas).',
   },
   {
     id: 'juntos',
