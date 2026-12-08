@@ -718,7 +718,7 @@ export default function Cap5() {
         />
         <Fig51 />
         <ReadMore label="Ver la Figura 5.1 original del documento">
-          <Figure src="/media/fig-5-1-escenarios.png" caption="Figura 5.1. Variación de ingresos y EBITDA de 2027 frente a la base de 2026E, por escenario" source="Fuente: elaboración propia con base en la Tabla 5.4." />
+          <Figure src="./media/fig-5-1-escenarios.png" caption="Figura 5.1. Variación de ingresos y EBITDA de 2027 frente a la base de 2026E, por escenario" source="Fuente: elaboración propia con base en la Tabla 5.4." />
         </ReadMore>
         <Sub>Valor esperado</Sub>
         <ValorEsperado />
