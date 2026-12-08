@@ -1,0 +1,648 @@
+/* ================= Capítulo VI · La ruta 2027 ================= */
+
+/* ----- 6.1 Ruta del camión 2027 ----- */
+.c6-route {
+  margin: 22px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.c6-route-stage {
+  position: relative;
+  padding: 26px 24px 18px;
+  background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+  border-bottom: 1px solid var(--line);
+}
+.c6-road-wrap {
+  position: relative;
+  height: 112px;
+  margin: 8px 18px 0;
+}
+.c6-road-asphalt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 66px;
+  height: 18px;
+  border-radius: 9px;
+  background: #2b2b2e;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+.c6-road-asphalt::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 8px;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #fff 0 16px, transparent 16px 30px);
+  opacity: 0.78;
+}
+.c6-road-progress {
+  position: absolute;
+  left: 0;
+  top: 66px;
+  height: 18px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--red-deep), var(--red));
+  transition: width 0.55s var(--ease);
+  opacity: 0.92;
+}
+.c6-truck {
+  position: absolute;
+  top: 16px;
+  width: 96px;
+  transform: translateX(-50%);
+  transition: left 0.55s var(--ease);
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25));
+}
+.c6-truck svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.c6-stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  z-index: 4;
+}
+.c6-stops li {
+  position: absolute;
+  top: 54px;
+  transform: translateX(-50%);
+}
+.c6-stops button {
+  background: none;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  color: var(--text);
+}
+.c6-stop-pin {
+  display: grid;
+  place-items: center;
+  min-width: 56px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 3px solid var(--red);
+  color: var(--red);
+  font-weight: 900;
+  font-size: 0.82rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.25s var(--ease), background 0.25s, color 0.25s;
+}
+.c6-stops li.passed .c6-stop-pin {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+.c6-stops li.active .c6-stop-pin {
+  background: var(--red);
+  border-color: #fff;
+  color: #fff;
+  transform: scale(1.12);
+  box-shadow: 0 0 0 5px rgba(228, 30, 43, 0.25);
+}
+.c6-stop-sub {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.c6-route-body {
+  padding: 22px 24px 24px;
+}
+.c6-route-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.c6-route-head h3 {
+  margin: 4px 0 4px;
+}
+.c6-route-head p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+  max-width: 60ch;
+}
+.c6-cargo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.c6-cargo-box {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--red);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  animation: c6CrateIn 0.35s var(--ease) both;
+}
+@keyframes c6CrateIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.c6-cargo-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.c6-route-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.c6-route-nav .btn:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Filter chips for Tabla 6.1 */
+.c6-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 10px;
+}
+.c6-chip {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.c6-chip.active {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+}
+
+/* ----- 6.2 Políticas ----- */
+.c6-policies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.c6-policy {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.25s var(--ease), border-color 0.25s;
+}
+.c6-policy:hover {
+  transform: translateY(-3px);
+  border-color: rgba(228, 30, 43, 0.45);
+}
+.c6-policy-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.c6-cap-num {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.85rem;
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--red);
+}
+.c6-policy h4 {
+  margin: 4px 0 0;
+  font-size: 1rem;
+}
+.c6-policy p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* ----- 6.3 Recursos: Cajas apiladas ----- */
+.c6-crates-wrap {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.95fr) 1.15fr;
+  gap: 24px;
+  align-items: center;
+  margin: 22px 0;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.c6-crate-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  align-items: stretch;
+}
+.c6-crate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  text-align: left;
+  font-weight: 800;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22), inset 0 -4px 0 rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+.c6-crate.tone-red {
+  background: linear-gradient(135deg, var(--red), var(--red-deep));
+}
+.c6-crate.tone-navy {
+  background: linear-gradient(135deg, #24487a, #162c4d);
+}
+.c6-crate.tone-caramel {
+  background: linear-gradient(135deg, var(--caramel), var(--cola-2));
+}
+.c6-crate::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 5px;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.c6-crate:hover {
+  transform: translateX(6px);
+}
+.c6-crate.active {
+  transform: translateX(12px) scale(1.02);
+  box-shadow: 0 12px 26px rgba(228, 30, 43, 0.32), 0 0 0 3px #fff;
+}
+.c6-crate-slots {
+  display: flex;
+  gap: 4px;
+}
+.c6-crate-slots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.c6-crate.active .c6-crate-slots i {
+  background: #fff;
+}
+.c6-crate-detail {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow);
+}
+.c6-crate-metric {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 900;
+  color: var(--red);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 6px 0 4px;
+}
+.c6-crate-detail h3 {
+  margin: 4px 0 10px;
+}
+.c6-crate-detail p {
+  font-size: 0.92rem;
+  margin: 0 0 10px;
+}
+.c6-crate-obs {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border-left: 4px solid var(--navy);
+  font-size: 0.88rem;
+}
+
+/* ----- 6.4 Tablero de control con semáforo ----- */
+.c6-dash {
+  margin: 22px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+.c6-dash-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.c6-dash-counts {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.c6-light-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.c6-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.c6-dot.verde {
+  background: var(--ok);
+  box-shadow: 0 0 8px rgba(30, 158, 90, 0.65);
+}
+.c6-dot.amarillo {
+  background: var(--warn);
+  box-shadow: 0 0 8px rgba(242, 176, 30, 0.7);
+}
+.c6-dot.rojo {
+  background: var(--bad);
+  box-shadow: 0 0 8px rgba(215, 38, 46, 0.7);
+}
+.c6-presets {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.c6-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+.c6-kpi {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--ok);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.c6-kpi.state-amarillo {
+  border-left-color: var(--warn);
+}
+.c6-kpi.state-rojo {
+  border-left-color: var(--bad);
+  box-shadow: 0 6px 20px rgba(215, 38, 46, 0.14);
+}
+.c6-kpi-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.c6-kpi-head b {
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+.c6-kpi-meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.c6-kpi-target {
+  font-weight: 900;
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.c6-traffic {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.c6-traffic button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 7px 6px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  text-align: center;
+  line-height: 1.2;
+  transition: transform 0.15s, background 0.2s, color 0.2s, border-color 0.2s;
+}
+.c6-traffic button.on-verde {
+  background: var(--ok);
+  color: #fff;
+  border-color: var(--ok);
+}
+.c6-traffic button.on-amarillo {
+  background: var(--warn);
+  color: #141414;
+  border-color: var(--warn);
+}
+.c6-traffic button.on-rojo {
+  background: var(--bad);
+  color: #fff;
+  border-color: var(--bad);
+}
+.c6-alerts {
+  margin-top: 18px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.c6-alerts.has-red {
+  border-color: rgba(215, 38, 46, 0.5);
+}
+.c6-alert-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.c6-alert-item {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--bad);
+  font-size: 0.88rem;
+}
+.c6-alert-item.is-warn {
+  border-left-color: var(--warn);
+}
+.c6-alert-item p {
+  margin: 4px 0 0;
+}
+
+/* ----- 6.5 Evaluación ----- */
+.c6-eval-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 18px 0 24px;
+}
+.c6-eval-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+.c6-eval-num {
+  position: absolute;
+  right: 14px;
+  top: 6px;
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: var(--red);
+  opacity: 0.14;
+}
+.c6-eval-card p {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* ----- 6.6 Riesgos de implementación ----- */
+.c6-risks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+.chapter-cap6 .flip .flip-front {
+  background: linear-gradient(155deg, var(--cola-2), var(--cola));
+  color: #fff;
+}
+.chapter-cap6 .flip h4 {
+  margin: 0.4em 0 0.3em;
+  font-size: 1.1rem;
+}
+.chapter-cap6 .flip p {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin: 0 0 0.5em;
+}
+.chapter-cap6 .flip-back b {
+  color: var(--ok);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ----- 6.7 Horizontes ----- */
+.c6-horizontes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.c6-horizonte {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--navy);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.c6-horizonte:first-child {
+  border-top-color: var(--red);
+}
+.c6-horizonte p {
+  margin: 6px 0 0;
+  font-size: 0.88rem;
+}
+
+/* ----- Dark theme & mobile ----- */
+[data-theme='zero'] .c6-road-asphalt {
+  background: #3a3a40;
+}
+[data-theme='zero'] .c6-crate.active {
+  box-shadow: 0 12px 26px rgba(240, 36, 47, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 780px) {
+  .c6-crates-wrap {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+  .c6-crate.active {
+    transform: translateX(4px);
+  }
+  .c6-road-wrap {
+    margin: 8px 8px 0;
+  }
+  .c6-stop-sub {
+    display: none;
+  }
+  .c6-truck {
+    width: 74px;
+    top: 22px;
+  }
+  .c6-dash {
+    padding: 14px;
+  }
+}
