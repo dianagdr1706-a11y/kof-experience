@@ -244,7 +244,8 @@ export const TABLERO_KPIS = [
     amarillo: '2% a 4.9%',
     rojo: 'Menos de 2%',
     responsable: 'Finanzas',
-    correctiveId: 'cambiaria',
+    correctiveId: null,
+    redNote: 'Revisar volumen, precio/mezcla y efecto cambiario; si la brecha cambiaria supera 5 puntos, activar la acción de R2 en la Tabla 6.5.',
   },
   {
     id: 'volumen',
@@ -310,7 +311,8 @@ export const TABLERO_KPIS = [
     amarillo: 'Aumenta menos de 10%',
     rojo: 'Disminuye',
     responsable: 'Finanzas',
-    correctiveId: 'erp',
+    correctiveId: null,
+    redNote: 'Revisar capital de trabajo y pagos a proveedores; si hay fallas en cierres o pagos, activar la acción de R4 (ERP) en la Tabla 6.5.',
   },
 ]
 

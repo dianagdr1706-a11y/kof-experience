@@ -258,21 +258,32 @@ function TableroControl() {
     }
   }, [states])
 
-  const triggered = useMemo(() => {
-    const map = new Map()
+  const alerts = useMemo(() => {
+    const redMap = new Map()
+    const watchList = []
     TABLERO_KPIS.forEach((k) => {
       const st = states[k.id]
-      if (st === 'amarillo' || st === 'rojo') {
-        const corr = ACCIONES_CORRECTIVAS.find((a) => a.id === k.correctiveId)
+      if (st === 'amarillo') {
+        watchList.push(k)
+      } else if (st === 'rojo') {
+        const corr = k.correctiveId ? ACCIONES_CORRECTIVAS.find((a) => a.id === k.correctiveId) : null
         if (corr) {
-          const prev = map.get(corr.id)
-          const sev = st === 'rojo' || prev?.sev === 'rojo' ? 'rojo' : 'amarillo'
+          const prev = redMap.get(corr.id)
           const kpis = prev ? [...prev.kpis, k.indicador] : [k.indicador]
-          map.set(corr.id, { ...corr, sev, kpis })
+          redMap.set(corr.id, { ...corr, kpis })
+        } else if (k.redNote) {
+          redMap.set(`kpi-${k.id}`, {
+            id: `kpi-${k.id}`,
+            desviacion: `${k.indicador} en rojo (${k.rojo})`,
+            causa: 'Desviación respecto a la meta 2027',
+            accion: k.redNote,
+            responsable: k.responsable,
+            kpis: [k.indicador],
+          })
         }
       }
     })
-    return Array.from(map.values())
+    return { red: Array.from(redMap.values()), watch: watchList }
   }, [states])
 
   const setKpi = (id, val) => {
@@ -356,21 +367,31 @@ function TableroControl() {
 
       <div className={`c6-alerts ${counts.rojo > 0 ? 'has-red' : ''}`} aria-live="polite">
         <div className="eyebrow">
-          {triggered.length === 0
+          {alerts.red.length === 0 && alerts.watch.length === 0
             ? 'Estado del tablero: dentro de meta'
-            : `Acciones correctivas activadas (${triggered.length})`}
+            : alerts.red.length > 0
+              ? `Acciones correctivas activadas por indicadores en rojo (${alerts.red.length})`
+              : `Indicadores en vigilancia preventiva (${alerts.watch.length})`}
         </div>
-        {triggered.length === 0 ? (
+        {alerts.red.length === 0 && alerts.watch.length === 0 ? (
           <p style={{ margin: '6px 0 0', fontSize: '0.9rem' }}>
-            Todos los indicadores están en franja verde. Toca <b>Amarillo</b> o <b>Rojo</b> en cualquier indicador (o usa un escenario rápido arriba) para ver la acción correctiva de la Tabla 6.5.
+            Todos los indicadores están en franja verde. Toca <b>Amarillo</b> (vigilancia preventiva) o <b>Rojo</b> (umbral crítico) en cualquier indicador para simular el tablero.
           </p>
         ) : (
           <ul className="c6-alert-list">
-            {triggered.map((t) => (
-              <li key={t.id} className={`c6-alert-item ${t.sev === 'amarillo' ? 'is-warn' : ''}`}>
-                <b>{t.desviacion}</b> · <span className="muted">Activado por: {t.kpis.join(', ')}</span>
+            {alerts.red.map((t) => (
+              <li key={t.id} className="c6-alert-item">
+                <b>{t.desviacion}</b> · <span className="muted">Indicador en rojo: {t.kpis.join(', ')}</span>
                 <p>
-                  <b>Causa probable:</b> {t.causa}. <b>Acción:</b> {t.accion}. <b>Responsable:</b> {t.responsable}.
+                  <b>Causa probable (Tabla 6.5):</b> {t.causa}. <b>Acción sugerida:</b> {t.accion}. <b>Responsable:</b> {t.responsable}.
+                </p>
+              </li>
+            ))}
+            {alerts.watch.map((k) => (
+              <li key={k.id} className="c6-alert-item is-warn">
+                <b>{k.indicador} en amarillo ({k.amarillo})</b> · <span className="muted">Meta 2027: {k.meta} · {k.responsable}</span>
+                <p>
+                  Vigilancia preventiva: todavía no cruza el umbral rojo ({k.rojo}); revisar tendencia trimestral antes de activar medidas correctivas.
                 </p>
               </li>
             ))}
