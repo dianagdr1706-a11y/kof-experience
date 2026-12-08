@@ -311,6 +311,7 @@ function Slider({ id, label, value, min, max, step = 0.1, onChange, fmtVal }) {
         step={step}
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value))}
+        onKeyDown={(e) => e.key.startsWith('Arrow') && e.stopPropagation()}
         style={{ '--fill': `${((value - min) / (max - min)) * 100}%` }}
       />
       <span className="c5-slider-scale">
