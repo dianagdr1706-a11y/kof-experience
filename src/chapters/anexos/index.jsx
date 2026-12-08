@@ -283,14 +283,15 @@ function BrindisFinal() {
   const [poured, setPoured] = useState(false)
 
   const handlePour = () => {
-    const next = !poured
-    setPoured(next)
-    if (next) {
-      playFizz()
-      setTimeout(() => playClink(), 450)
-    } else {
+    if (poured) {
       playBlip(0.95)
+      setPoured(false)
+      setTimeout(() => setPoured(true), 700)
+    } else {
+      setPoured(true)
     }
+    setTimeout(() => playFizz(), poured ? 700 : 0)
+    setTimeout(() => playClink(), poured ? 1150 : 450)
   }
 
   return (
