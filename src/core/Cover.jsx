@@ -6,18 +6,43 @@ import { playBlip, playFizz, setSound, useSound } from './sound.js'
 import { TEAM } from '../chapters/team.js'
 
 const CAPS = [
-  { l: '6%', t: '14%', s: 74, r: -18, d: 0, z: 1.6, red: true },
-  { l: '30%', t: '78%', s: 46, r: 24, d: 1.2, z: 0.8 },
-  { l: '88%', t: '10%', s: 58, r: 40, d: 0.6, z: 1.2 },
-  { l: '46%', t: '8%', s: 34, r: -35, d: 1.8, z: 0.5, red: true },
-  { l: '94%', t: '76%', s: 82, r: 12, d: 2.4, z: 2, red: true },
-  { l: '2%', t: '80%', s: 40, r: 70, d: 3, z: 1 },
-  { l: '64%', t: '84%', s: 30, r: -60, d: 2, z: 0.6 },
+  { l: '7%', t: '12%', s: 70, r: -18, d: 0, z: 1.6, red: true },
+  { l: '88%', t: '8%', s: 54, r: 40, d: 0.6, z: 1.2 },
+  { l: '93%', t: '78%', s: 76, r: 12, d: 2.4, z: 2, red: true },
+  { l: '3%', t: '82%', s: 40, r: 70, d: 3, z: 1 },
 ]
+
+const MESSAGES = ['Diagnóstico interno y externo', 'Formulación de estrategias', 'Escenarios 2027', 'Implementación y evaluación']
 
 const MARQUEE = 'COCA-COLA FEMSA · ADMINISTRACIÓN ESTRATÉGICA · IPN · UPIICSA · 6CM60 · '
 
 const SPRAY = Array.from({ length: 22 }, (_, k) => ({ a: -150 + (k / 21) * 120 + ((k * 37) % 11) - 5, d: 70 + ((k * 53) % 90), s: 6 + ((k * 29) % 12) }))
+
+/** Rotates the project stages under the title. */
+function CoverMessages() {
+  const [k, setK] = useState(0)
+  useEffect(() => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setK((v) => (v + 1) % MESSAGES.length), 2600)
+    return () => clearInterval(t)
+  }, [])
+  return (
+    <p className="cover-sub">
+      <span className="sr-only">{MESSAGES.join(', ')}</span>
+      <span className="cover-sub-n" aria-hidden="true">
+        {String(k + 1).padStart(2, '0')}
+      </span>
+      <span className="cover-sub-msg" key={k} aria-hidden="true">
+        {MESSAGES[k]}
+      </span>
+      <span className="cover-sub-dots" aria-hidden="true">
+        {MESSAGES.map((m, i) => (
+          <i key={m} className={i === k ? 'on' : ''} />
+        ))}
+      </span>
+    </p>
+  )
+}
 
 /** Bottle-shaped pointer for the title page; turns into a bottle opener over the cap. */
 function CoverCursor() {
@@ -224,7 +249,7 @@ export default function Cover({ onOpen }) {
                 <span>FEMSA</span>
               </span>
             </h1>
-            <p className="cover-sub">Diagnóstico interno y externo · Estrategias · Escenarios · Implementación 2027</p>
+            <CoverMessages />
           </div>
 
           <button

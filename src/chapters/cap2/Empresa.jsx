@@ -14,7 +14,7 @@ export function Accionistas() {
         <span
           key={a.serie}
           className={hi != null && hi !== k ? 'dim' : ''}
-          style={{ width: inView ? `${a[key]}%` : 0, background: a.c, transitionDelay: `${k * 0.12}s` }}
+          style={{ width: inView ? `${a[key]}%` : 0, background: a.c, color: a.c === '#b9bec6' ? '#1a1a1a' : undefined, transitionDelay: `${k * 0.12}s` }}
           onMouseEnter={() => setHi(k)}
           onMouseLeave={() => setHi(null)}
         >
