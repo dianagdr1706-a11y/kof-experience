@@ -268,7 +268,7 @@ export function PesoPaises() {
                 <div className="c2-peso-bars">
                   {['vol', 'ing'].map((m) => (
                     <div key={m} className={`c2-peso-bar ${m}`}>
-                      <span style={{ width: inView ? `${(r[m] / max) * 100}%` : 0 }} />
+                      <span style={{ width: inView ? `calc((100% - 44px) * ${r[m] / max})` : 0 }} />
                       <b>{r[m].toFixed(1)}%</b>
                     </div>
                   ))}
