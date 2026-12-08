@@ -15,9 +15,8 @@ export const meta = {
   roman: 'II',
   short: 'Cap. II',
   title: 'La organización – empresa',
-  creative: 'La planta',
   kicker: 'Capítulo II',
-  tagline: 'Cómo nació, qué es y dónde opera el mayor embotellador franquiciatario de Coca-Cola del mundo.',
+  tagline: 'Historia, descripción, territorios, portafolio, filosofía y estructura organizacional de Coca-Cola FEMSA.',
   sections: [
     { id: 'c2-historia', title: '2.1 Historia' },
     { id: 'c2-descripcion', title: '2.2 Descripción de la empresa' },
@@ -27,17 +26,6 @@ export const meta = {
     { id: 'c2-organigrama', title: '2.4 Organigrama' },
     { id: 'c2-modelo', title: '2.5 Modelo de administración estratégica' },
   ],
-  notes: {
-    default: 'Capítulo II, La planta: quién es KOF, de dónde viene, dónde opera, qué vende, quién la dirige y con qué modelo la analizamos (Fred R. David).',
-    'cap2-cover': 'Abrir con la idea: cada matriz que viene depende de entender qué tipo de empresa es KOF. Cifras al cierre de 2025, 9M26 y 3T26.',
-    'c2-historia': 'Arrastrar la línea de embotellado: de la Cervecería Cuauhtémoc (1890) a 2026. El salto de escala es Panamco 2003 (~US$3,600 M). Cuatro patrones: compras, diversificación, salidas disciplinadas y dependencia de TCCC/FEMSA.',
-    'c2-descripcion': 'S.A.B. de C.V. controlada: FEMSA 47.2% y TCCC 27.8% del capital, 88.9% de los votos juntos. Gran empresa: 90,200 empleados, 360 veces el tope de la mediana. Ingresos de Ps. 291,746 M; margen EBITDA cerca de 20%.',
-    'c2-territorios': 'Tocar países en el mapa. 9 consolidados + Venezuela. 55 plantas, 256 CD. México 48.5% del volumen y Brasil 28.4%; juntos 74.9% de los ingresos. Sudamérica gana peso en la utilidad (cálculo del equipo).',
-    'c2-portafolio': 'Abrir el refrigerador: 4 categorías. Refrescos 74.7% del volumen y Coca-Cola 60.3%: por eso el IEPS 2026 pega en el corazón del negocio. Logotipo: Spencerian de TCCC + FEMSA.',
-    'c2-filosofia': 'Propósito, misión y visión (2023: plataforma comercial). Diez principios en tres preguntas, seis prioridades. Sostenibilidad: alcance 3 ya cumplido, alcances 1 y 2 a 56% del camino. Tensión propósito vs portafolio.',
-    'c2-organigrama': 'Organigrama reconstruido por el equipo. Consejo de 16 (50% independientes), CEO Ian Craig con 11 reportes. Estructura funcional + geográfica: COO México, Brasil y Latinoamérica. Líneas punteadas = inferencias.',
-    'c2-modelo': 'Modelo de David: formulación, implementación y evaluación. Etapas de insumos (EFE, EFI, MPC), ajuste (FODA, PEYEA, BCG) y decisión (MPEC). Cinco razones de la elección y cómo cada capítulo sigue el modelo.',
-  },
 }
 
 export default function Cap2() {

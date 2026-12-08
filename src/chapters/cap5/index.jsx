@@ -27,9 +27,8 @@ export const meta = {
   roman: 'V',
   short: 'Cap. V',
   title: 'Construcción de escenarios',
-  creative: 'El pronóstico',
   kicker: 'Capítulo V',
-  tagline: 'Premisas, hipótesis, objetivos y el pronóstico de 2027 en tres botellas: pésimo, real y óptimo.',
+  tagline: 'Premisas, hipótesis, objetivos e indicadores, y proyección de tres escenarios para 2027: pésimo, real y óptimo.',
   sections: [
     { id: 'c5-premisas', title: '5.1 Premisas del entorno' },
     { id: 'c5-hipotesis', title: '5.2 Hipótesis estratégica' },
@@ -39,16 +38,6 @@ export const meta = {
     { id: 'c5-alertas', title: '5.6 Señales de alerta' },
     { id: 'c5-conclusion', title: '5.7 Conclusión' },
   ],
-  notes: {
-    default: 'Capítulo V: el pronóstico. De las estrategias jerarquizadas salen una hipótesis, seis objetivos a 2030, nueve KPI para 2027 y tres escenarios.',
-    'c5-premisas': 'Ocho premisas: IEPS Ps. 3.0818/L, demanda moderada (+3.4% en 9M26), precio por caja +2.5%, inflación 3.96%, divisas, margen 19.9%, capex selectivo y sin planta nueva en 2027.',
-    'c5-hipotesis': 'Si… entonces: capex y Juntos+ hacia agua, no carbonatadas y presentaciones accesibles; ERP estable; disciplina. Resultado: margen cercano a 20% y menor dependencia.',
-    'c5-objetivos': 'Seis objetivos a 2030 con base y meta: refrescos 70% o menos, margen 20% o más, Juntos+ 1.8 M, México y Brasil 72% o menos, emisiones −38%, flujo Ps. 40,000 M.',
-    'c5-kpi': 'Nueve KPI en cuatro perspectivas del cuadro de mando. Los semáforos usan los umbrales del tablero de control y reaccionan a la calculadora.',
-    'c5-escenarios': 'Base 2026E: Ps. 309,834 M, 4,291.5 M de cajas y margen 19.9%. Pésimo 57,024, real 65,104 y óptimo 70,036 de EBITDA. Mover los sliders en vivo.',
-    'c5-alertas': 'Cinco señales trimestrales que indican hacia qué escenario se mueve KOF. La más sensible: margen EBITDA menor a 19% dos trimestres seguidos.',
-    'c5-conclusion': 'Riesgo más del lado del margen que del volumen. Son proyecciones del equipo y alimentan el plan de implementación del Capítulo VI.',
-  },
 }
 
 const MINUS = '\u2212'

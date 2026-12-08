@@ -13,7 +13,7 @@ export function ChapterCover({ meta }) {
       <div className="chapter-cover-inner">
         <div className="chapter-cover-text">
           <div className="chapter-stop">
-            Parada {String(meta.stop).padStart(2, '0')} · {meta.creative}
+            Coca-Cola FEMSA · Proyecto Final
           </div>
           {meta.kicker && <div className="chapter-kicker">{meta.kicker}</div>}
           <h1 className="chapter-title">{meta.title}</h1>
@@ -56,7 +56,7 @@ function ChapterIndex({ meta }) {
   if (!meta.sections?.length) return null
   return (
     <nav className="chapter-index" aria-label={`Índice de ${meta.title}`}>
-      <div className="eyebrow">{meta.kicker || meta.creative}</div>
+      <div className="eyebrow">{meta.kicker || meta.short}</div>
       <ol>
         {meta.sections.map((s) => (
           <li key={s.id} className={active === s.id ? 'active' : ''}>

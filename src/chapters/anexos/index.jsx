@@ -13,20 +13,13 @@ export const meta = {
   roman: '',
   short: 'Anexos',
   title: 'Anexos y fuentes',
-  creative: 'La etiqueta',
-  kicker: 'Anexos y respaldo',
-  tagline: 'Todos los ingredientes a la vista: glosario buscable de términos y fuentes completas en formato APA 7.ª edición.',
+  kicker: 'Material de apoyo',
+  tagline: 'Glosario de términos y fuentes de consulta en formato APA 7.ª edición.',
   sections: [
     { id: 'anx-glosario', title: 'Glosario de términos' },
     { id: 'anx-fuentes', title: 'Fuentes de consulta' },
-    { id: 'anx-cierre', title: 'El brindis final' },
+    { id: 'anx-cierre', title: 'Cierre' },
   ],
-  notes: {
-    default: 'Anexos y fuentes: respaldo técnico y bibliográfico de todo el proyecto.',
-    'anx-glosario': 'Glosario completo del documento (47 términos de la A a la T) con buscador en vivo y filtro por letra y categoría.',
-    'anx-fuentes': 'Todas las fuentes en APA 7.ª edición (9 libros/documentos impresos y 34 reportes, sitios oficiales y prensa) con buscador y enlaces directos.',
-    'anx-cierre': 'Cierre celebratorio interactivo: destapar y servir la botella para cerrar la presentación antes del pie de página.',
-  },
 }
 
 const normalize = (s) =>
@@ -300,15 +293,15 @@ function BrindisFinal() {
       <Bubbles count={poured ? 26 : 10} seed={55} maxSize={18} />
 
       <div className="anx-celebrate-copy">
-        <div className="eyebrow">Fin del recorrido · Parada 10 de 10</div>
-        <h3>{poured ? '¡Salud por la ruta completa!' : '¿Listos para el brindis final?'}</h3>
+        <div className="eyebrow">Proyecto Final · Administración Estratégica</div>
+        <h3>{poured ? 'Gracias por su atención' : 'Fin del documento'}</h3>
         <p>
           {poured
-            ? 'Recorriste los seis capítulos, el diagnóstico cuantitativo, los escenarios 2027, el tablero con semáforo, el quiz y las 43 fuentes verificadas del proyecto KOF.'
-            : 'Destapa la última botella para servir el brindis de cierre del Proyecto Final de Administración Estratégica sobre Coca-Cola FEMSA (IPN · UPIICSA).'}
+            ? 'Análisis y diseño estratégico de Coca-Cola FEMSA. Instituto Politécnico Nacional · UPIICSA · Grupo 6CM60.'
+            : 'Seis capítulos, diagnóstico cuantitativo, escenarios 2027, tablero de control y 43 fuentes de consulta.'}
         </p>
         <button className="btn white" onClick={handlePour}>
-          {poured ? 'Volver a servir' : '¡Destapar y brindar!'}
+          {poured ? 'Repetir' : 'Cerrar el documento'}
         </button>
       </div>
 
@@ -366,7 +359,7 @@ export default function Anexos() {
         <FuentesInteractivas />
       </Section>
 
-      <Section id="anx-cierre" title="El brindis final" kicker="Cierre de la experiencia">
+      <Section id="anx-cierre" title="Cierre" kicker="Agradecimiento">
         <BrindisFinal />
       </Section>
     </Chapter>

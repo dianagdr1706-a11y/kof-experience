@@ -13,28 +13,22 @@ export const meta = {
   roman: '',
   short: 'Conclusiones',
   title: 'Conclusiones',
-  creative: 'El brindis',
-  kicker: 'Cierre analítico',
-  tagline: 'Lo que aprendimos al recorrer Coca-Cola FEMSA de punta a punta con evidencia pública y mirada de Ciencias de la Informática.',
+  kicker: 'Cierre del proyecto',
+  tagline: 'Síntesis de los hallazgos del análisis estratégico de Coca-Cola FEMSA y cuestionario de repaso.',
   sections: [
     { id: 'con-texto', title: 'Conclusiones del equipo' },
     { id: 'con-quiz', title: '¿Qué tanto sabes de KOF?' },
   ],
-  notes: {
-    default: 'Conclusiones del proyecto: síntesis del modelo de David aplicado a un caso real y lecciones desde Ciencias de la Informática.',
-    'con-texto': 'Tres ejes de cierre: (1) cadena lógica con EFE 3.09 y EFI 2.71, (2) escala multinacional frente a concentración e IEPS 2026, (3) Juntos+ frente al riesgo de migración ERP.',
-    'con-quiz': 'Quiz interactivo de 10 preguntas con cifras verificadas del documento. La botella se llena con cada acierto y cierra con un brindis.',
-  },
 }
 
 const LETTERS = ['A', 'B', 'C', 'D']
 
 function getRank(score, total) {
   const ratio = score / total
-  if (ratio >= 0.9) return { title: '¡Maestro Embotellador!', msg: 'Dominas las cifras, matrices y decisiones estratégicas de KOF de principio a fin.' }
-  if (ratio >= 0.7) return { title: 'Director de Ruta 2027', msg: 'Muy sólido: tienes claros los números clave, el diagnóstico y el tablero de control.' }
-  if (ratio >= 0.5) return { title: 'Analista en Planta', msg: 'Buen recorrido: ya ubicas las piezas principales del caso Coca-Cola FEMSA.' }
-  return { title: 'Primer sorbo completado', msg: 'Puedes repasar los capítulos y volver a llenar la botella en un segundo intento.' }
+  if (ratio >= 0.9) return { title: 'Dominio sobresaliente', msg: 'Se identifican con precisión las cifras, matrices y decisiones estratégicas del proyecto.' }
+  if (ratio >= 0.7) return { title: 'Dominio alto', msg: 'Se reconocen los datos clave, el diagnóstico y el tablero de control.' }
+  if (ratio >= 0.5) return { title: 'Dominio medio', msg: 'Se ubican los elementos principales del caso; conviene repasar algunos capítulos.' }
+  return { title: 'Dominio básico', msg: 'Se recomienda repasar los capítulos y repetir el cuestionario.' }
 }
 
 function KofQuiz() {
@@ -149,14 +143,14 @@ function KofQuiz() {
             <div className="con-quiz-actions">
               {picked !== null && (
                 <button className="btn" onClick={next}>
-                  {idx + 1 < total ? 'Siguiente pregunta →' : '¡Ver resultado y brindar!'}
+                  {idx + 1 < total ? 'Siguiente pregunta →' : 'Ver resultado'}
                 </button>
               )}
             </div>
           </>
         ) : (
           <div className="con-brindis" role="status">
-            <span className="pill red">¡Salud! · Quiz completado</span>
+            <span className="pill red">Cuestionario completado</span>
             <div className="con-clink-stage" key={toastCount} aria-hidden="true">
               <div className="con-clink-bottle left">
                 <Bottle level={Math.max(0.25, level)} showCap={false} stroke="var(--red)" glass="rgba(228,30,43,0.08)" label="KOF" />
@@ -181,10 +175,10 @@ function KofQuiz() {
                   playFizz()
                 }}
               >
-                ¡Brindar otra vez!
+                Repetir animación
               </button>
               <button className="btn ghost" onClick={restart}>
-                Volver a jugar
+                Reiniciar cuestionario
               </button>
             </div>
           </div>
@@ -197,7 +191,7 @@ function KofQuiz() {
 export default function Conclusiones() {
   return (
     <Chapter meta={meta}>
-      <Section id="con-texto" title="Conclusiones del equipo" kicker="Lo que deja el recorrido">
+      <Section id="con-texto" title="Conclusiones del equipo" kicker="Síntesis">
         <StatGrid items={CON_STATS} />
 
         <div className="con-cards wide">
@@ -227,7 +221,7 @@ export default function Conclusiones() {
 
       <Section id="con-quiz" title="¿Qué tanto sabes de KOF?" kicker="El reto de la botella">
         <p className="lead">
-          Diez preguntas rápidas construidas exclusivamente con cifras verificadas del documento. Cada respuesta correcta llena un 10% la botella hasta el brindis final.
+          Diez preguntas elaboradas con cifras verificadas del documento. Cada respuesta correcta llena un 10% de la botella.
         </p>
         <KofQuiz />
       </Section>

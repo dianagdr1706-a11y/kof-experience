@@ -21,9 +21,8 @@ export const meta = {
   roman: 'VI',
   short: 'Cap. VI',
   title: 'Implementación y evaluación de la estrategia',
-  creative: 'La ruta 2027',
   kicker: 'Capítulo VI',
-  tagline: 'El camión sale a ruta: plan hipotético 2027, políticas, cajas de recursos, tablero con semáforo y acciones correctivas.',
+  tagline: 'Plan hipotético de implementación 2027: políticas, recursos, tablero de control con semáforo, evaluación y acciones correctivas.',
   sections: [
     { id: 'c6-plan', title: '6.1 Plan de implementación' },
     { id: 'c6-politicas', title: '6.2 Políticas de implementación' },
@@ -33,16 +32,6 @@ export const meta = {
     { id: 'c6-riesgos', title: '6.6 Riesgos de la implementación' },
     { id: 'c6-conclusion', title: '6.7 Conclusión del capítulo' },
   ],
-  notes: {
-    default: 'Capítulo VI: plan hipotético de implementación y evaluación. Recalcar desde el inicio que KOF no ha adoptado estas estrategias.',
-    'c6-plan': 'Ocho estrategias en el orden de prioridad de la sección 4.7 y cronograma de arranque 2027 en cuatro trimestres. Mover el camión por 1T27 a 4T27.',
-    'c6-politicas': 'Siete reglas de decisión: disciplina de capital, margen EBITDA ≥ 19%, analítica Juntos+, control ERP, vencimientos contractuales, sustentabilidad y relación laboral.',
-    'c6-recursos': 'Cinco tipos de recursos en cajas apiladas. Destacar la reasignación de capex (supuesto del equipo) y el tramo de control de 11 reportes directos.',
-    'c6-tablero': 'Tablero de 8 indicadores con semáforo (umbrales propuestos por el equipo). Cambiar estados para simular desviaciones y mostrar las acciones correctivas.',
-    'c6-evaluacion': 'Tres actividades de David: revisar EFE/EFI cada semestre, medir desempeño y ejecutar la Tabla 6.5 de acciones correctivas.',
-    'c6-riesgos': 'Tres riesgos de implementación: sobrecarga por tramo de control, calidad de datos en Juntos+ y aval de TCCC o FEMSA.',
-    'c6-conclusion': 'Implementación gradual en tres fases para responder a una turbulencia del entorno de 3.60 sobre 5.',
-  },
 }
 
 function DeliveryTruckSvg() {

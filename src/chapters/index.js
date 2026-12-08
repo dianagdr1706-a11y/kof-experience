@@ -1,7 +1,7 @@
 /*
  * Chapter registry: the order here is the order of the "stops" on the truck route.
  * Each chapter folder exports `meta` and a default React component.
- * meta = { id, stop, roman?, short, title, creative, kicker?, tagline?, sections: [{id, title}], notes: { default, [sectionId]: string } }
+ * meta = { id, stop, roman?, short, title, kicker?, tagline?, sections: [{id, title}] } }
  */
 import Portada, { meta as portada } from './portada/index.jsx'
 import Intro, { meta as intro } from './intro/index.jsx'

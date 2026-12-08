@@ -33,9 +33,8 @@ export const meta = {
   roman: 'III',
   short: 'Cap. III',
   title: 'Análisis del medio ambiente interno y externo',
-  creative: 'El laboratorio de calidad',
   kicker: 'Capítulo III',
-  tagline: 'El diagnóstico: cada matriz es una prueba de calidad a la empresa, por dentro y por fuera.',
+  tagline: 'Diagnóstico estratégico mediante las matrices FODA, EFE, EFI y MPC, el análisis PESTEL, la turbulencia del entorno, la cadena de valor y los riesgos.',
   sections: [
     { id: 'c3-tablero', title: 'Hoja de control de calidad' },
     { id: 'c3-foda', title: '3.1 Matriz FODA' },
@@ -48,19 +47,6 @@ export const meta = {
     { id: 'c3-directivas', title: '3.8 Competencias directivas' },
     { id: 'c3-riesgos', title: '3.9 Riesgos de la organización' },
   ],
-  notes: {
-    default: 'Capítulo III: el laboratorio de calidad. Auditoría externa e interna de KOF: FODA, EFE 3.09, EFI 2.71, MPC 3.82, PESTEL, turbulencia 3.60, cadena de valor y riesgos R1–R6.',
-    'c3-tablero': 'Resumen del diagnóstico antes de entrar: EFE 3.09 y EFI 2.71 superan el promedio 2.50; KOF encabeza la MPC; turbulencia 3.60 (cerca del nivel 4); 4 de 6 riesgos en nivel alto o crítico.',
-    'c3-foda': 'Voltear las cuatro corcholatas: 6 fortalezas, 3 debilidades, 5 oportunidades y 3 amenazas. Destacar escala, Juntos+ y la amenaza fiscal del IEPS.',
-    'c3-efe-efi': 'Dos relojes: EFE 3.09 (+0.59 sobre 2.50) y EFI 2.71 (+0.21). Activar «ver cada factor» y tocar A1 (IEPS, peso 0.15) y D1 (refrescos, calificación 1). Oportunidades se aprovechan 91.1%, amenazas solo 64.4%.',
-    'c3-mpc': 'Cara a cara: KOF 3.82 vs. Arca Continental 3.75 (solo 0.07 de diferencia) y GEPP 3.38. Única desventaja de KOF: diversificación de categorías (calificación 3 vs. 4).',
-    'c3-pestel': 'Seis botellas, seis etiquetas. Tres amenazas altas (político, económico, legal), dos mixtos (social, ecológico) y una oportunidad alta (tecnológico). En legal: IEPS 3.0818 y 1.50 pesos por litro.',
-    'c3-turbulencia': 'Termómetro de Ansoff: (4+4+4+3+3)/5 = 3.60, entorno cercano al nivel 4 (discontinuo). El simulador es solo ilustrativo; restaurar valores del documento al terminar.',
-    'c3-cadena': 'Banda transportadora de Porter: tocar cada estación. El mayor margen está entre operaciones, logística de salida y ventas digitales; tres puntos de presión: concentrado de TCCC, fletes al sureste y ERP.',
-    'c3-capacidades': 'Cuatro capacidades estructurales y cuatro competencias organizativas. Hallazgo: la ventaja pasa de física a híbrida (escala + analítica), pero el ERP mostró el costo de modernizar sistemas internos.',
-    'c3-directivas': 'Equipo de 12 directivos, 8 llegaron en 2023 o después; 11 reportes directos al CEO. Cinco competencias directivas con su reto actual.',
-    'c3-riesgos': 'Mapa de calor P × I. R1 es crítico (25): IEPS + 74.7% de refrescos. Después R2 (20), R3 y R4 (16). R5 tiene impacto máximo pero probabilidad baja. Esto alimenta las estrategias del Capítulo IV.',
-  },
 }
 
 const FODA_META = [

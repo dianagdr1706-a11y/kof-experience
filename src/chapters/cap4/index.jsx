@@ -29,9 +29,8 @@ export const meta = {
   roman: 'IV',
   short: 'Cap. IV',
   title: 'Diseño de estrategias',
-  creative: 'La fórmula',
   kicker: 'Capítulo IV',
-  tagline: 'Donde los ingredientes del diagnóstico se mezclan para crear la fórmula estratégica de KOF.',
+  tagline: 'Formulación de estrategias a partir de las matrices FODA, PEYEA y BCG, estrategias de sustentabilidad y jerarquización.',
   sections: [
     { id: 'c4-intro', title: '4.1 Introducción' },
     { id: 'c4-diagnostico', title: '4.2 Diagnóstico estratégico' },
@@ -41,16 +40,6 @@ export const meta = {
     { id: 'c4-sustentabilidad', title: '4.6 Sustentabilidad' },
     { id: 'c4-jerarquia', title: '4.7 Jerarquización' },
   ],
-  notes: {
-    default: 'Capítulo IV: la fórmula. Del diagnóstico salen ocho estrategias, la postura PEYEA, la cartera BCG, la sustentabilidad y el orden de prioridad.',
-    'c4-intro': 'Retomamos FODA, EFE y EFI del Capítulo III. Herramientas de David: FO/FA/DO/DA, PEYEA y BCG. Aclarar que son propuestas del equipo, no decisiones de KOF.',
-    'c4-diagnostico': 'Claves F1–F5, D1–D5, O1–O5, A1–A5. EFE 3.09 (O 1.75, A 1.34) y EFI 2.71 (F 2.06, D 0.65). Riesgo fiscal crítico de 25 puntos. Cuatro prioridades.',
-    'c4-foda': 'Ocho estrategias, dos por cuadrante. Tocar cada cuadrante para ver contexto, acciones y resultado esperado. Destacar FA1 por el IEPS de Ps. 3.0818/L.',
-    'c4-peyea': 'FF +4.5, VC −3.4, FI +4.5, EE −4. Vector (1.1, 0.5): agresivo, pero cerca del origen, por eso crecimiento selectivo.',
-    'c4-bcg': 'Sudamérica estrella (42.5% de ingresos, +38.9% utilidad de operación 9M26); México y Centroamérica vaca lechera (57.5%, −8.6%). Ningún perro asignado.',
-    'c4-sustentabilidad': 'Cuatro líneas: agua, economía circular, energía limpia y abastecimiento responsable, con seis indicadores.',
-    'c4-jerarquia': 'Podio: FA1, DO1 y FA2. Luego DO2, FO1, FO2, DA2 y DA1. Invitar a reordenar y comparar con el orden del documento.',
-  },
 }
 
 const byId = Object.fromEntries(ESTRATEGIAS.map((e) => [e.id, e]))

@@ -9,21 +9,14 @@ export const meta = {
   stop: 2,
   short: 'Introducción',
   title: 'Introducción',
-  creative: 'El primer sorbo',
-  kicker: 'Antes de empezar',
-  tagline: 'Quién es KOF, qué problema enfrenta en 2026 y qué nos propusimos hacer con ella.',
+  kicker: 'Apartado introductorio',
+  tagline: 'Contexto de Coca-Cola FEMSA en 2026, objetivos del proyecto, justificación y estructura del documento.',
   sections: [
     { id: 'in-contexto', title: 'KOF y su prueba de 2026' },
     { id: 'in-objetivos', title: 'Objetivo general y específicos' },
     { id: 'in-justificacion', title: 'Justificación' },
     { id: 'in-estructura', title: 'Estructura y límites' },
   ],
-  notes: {
-    default: 'Introducción: KOF es el mayor embotellador franquiciatario del mundo, pero 2026 trae el IEPS al doble. Objetivo: propuesta estratégica verificable.',
-    'in-contexto': 'Remarcar el choque: el IEPS casi se duplica (1.6451 a 3.0818 por litro) y los refrescos siguen siendo 74.7% del volumen.',
-    'in-objetivos': 'Cada objetivo específico corresponde a un capítulo. Tocar las corcholatas para saltar a cada uno.',
-    'in-justificacion': 'Doble justificación: para KOF (escala, capital, Juntos+) y para nosotros como informáticos (ERP, datos).',
-  },
 }
 
 const OBJ = [
@@ -132,7 +125,7 @@ export default function Intro() {
         </Reveal>
       </Section>
 
-      <Section id="in-estructura" title="Estructura y límites" kicker="El mapa del recorrido">
+      <Section id="in-estructura" title="Estructura y límites" kicker="Organización del documento">
         <p>El documento se divide en seis capítulos. Cierran las conclusiones, anexos y fuentes en APA 7.ª edición.</p>
         <ol className="route-list wide">
           {[

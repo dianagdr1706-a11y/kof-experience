@@ -64,12 +64,12 @@ export default function TruckRoute({ onOpenIndex }) {
 
   const meta = CHAPTERS[idx]?.meta
   return (
-    <nav className="truck-route" aria-label="Paradas del recorrido">
+    <nav className="truck-route" aria-label="Capítulos del documento">
       <div className="route-current">
         <span className="route-stop-num">{String(meta?.stop ?? 0).padStart(2, '0')}</span>
         <span className="route-stop-name">
           <b>{meta?.short}</b>
-          <small>{meta?.creative}</small>
+          <small>{meta?.title !== meta?.short ? meta?.title : meta?.kicker}</small>
         </span>
       </div>
       <div className="road">

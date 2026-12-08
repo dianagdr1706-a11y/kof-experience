@@ -11,9 +11,8 @@ export const meta = {
   roman: 'I',
   short: 'Cap. I',
   title: 'Contextualización del proyecto',
-  creative: 'La receta',
   kicker: 'Capítulo I',
-  tagline: 'Sobre qué empresa trabajamos, bajo qué supuesto, con qué método, hasta dónde llegamos y en cuánto tiempo.',
+  tagline: 'Supuesto de trabajo, flujo del proyecto, metodología, alcance y cronograma de actividades.',
   sections: [
     { id: 'c1-supuesto', title: '1.1 Supuesto elegido' },
     { id: 'c1-flujo', title: '1.2 Diagrama de flujo' },
@@ -21,14 +20,6 @@ export const meta = {
     { id: 'c1-alcance', title: '1.4 Alcance' },
     { id: 'c1-gantt', title: '1.5 Cronograma (Gantt)' },
   ],
-  notes: {
-    default: 'Capítulo I: la receta del proyecto. Supuesto, flujo, metodología, alcance y cronograma.',
-    'c1-supuesto': 'Tres supuestos posibles; elegimos empresa existente–real porque cada cifra se puede verificar. Aclarar que analizamos a KOF, no a The Coca-Cola Company.',
-    'c1-flujo': 'Siete etapas con entradas y salidas. Hacer clic en cada etapa. Es lineal pero con retroalimentación.',
-    'c1-metodologia': 'Siete pasos de trabajo, roles, cinco reglas de verificación y jerarquía de fuentes.',
-    'c1-alcance': 'Qué incluye y qué no. Mencionar los límites: solo información pública, fecha de corte 3T26.',
-    'c1-gantt': 'Gantt de cuatro semanas relativas con cuatro hitos. Pasar el cursor por las barras para ver responsables.',
-  },
 }
 
 function Supuestos() {
