@@ -140,7 +140,6 @@ export default function Cover({ onOpen }) {
     const d = drag.current
     if (!d) return
     if (!d.done) setPull(0)
-    if (!d.moved && !d.done) open()
     drag.current = d.moved ? { ...d, ended: true } : null
   }
   const handlers = useRef({})
