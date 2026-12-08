@@ -222,3 +222,5 @@ html.presenting body{font-size:19px}
 .flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow);overflow:auto}
 .flip-front{background:var(--red);color:#fff}
 .flip-back{background:var(--surface);color:var(--text);border:1px solid var(--line);transform:rotateY(180deg);font-size:.88rem}
+html,body{overflow-x:clip}
+.chapter-cover h1,.chapter-cover h2{overflow-wrap:anywhere;hyphens:auto}
