@@ -266,7 +266,7 @@ function BrindisFinal() {
     const next = !poured
     setPoured(next)
     if (next) {
-      playFizz(true)
+      playFizz()
       setTimeout(() => playClink(), 450)
     } else {
       playBlip(0.95)
